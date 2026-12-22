@@ -7,7 +7,8 @@
 <meta name="description" content="A fully functioning desktop lathe, designed and machined from scratch to turn a 1&quot; aluminum section from ½&quot; down to ¼&quot; with precision.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=10">
 </head>
 <body data-system="lyap1">
 <canvas id="phase" aria-hidden="true"></canvas>
@@ -39,16 +40,16 @@
 <h2>Spindle design</h2>
 <p>We estimated cutting forces for an aggressive cut with a high-speed steel tool: about <strong>27.7 lbf</strong> tangential and <strong>8.2 lbf</strong> radial thrust. Those set the bearing loads: 72 lbf radial and 8 lbf axial on the front bearing. We chose angular contact bearings so we could apply an axial preload for rigidity, with a calculated life of 2 hours a day for 100 years.</p>
 <p>The housing is bored through with two outward-facing shoulder bores that retain the bearing outer races. A shaft shoulder sets the axial constraint at the front bearing, and the rear bearing is preloaded by a nut and disc spring, which makes the preload easy to adjust and allows for thermal expansion of the shaft.</p>
-<figure class="fig wide"><a href="/img/lathe/image1.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image1.jpg" alt="Spindle design sketch" loading="lazy"></a><figcaption>Spindle design sketch</figcaption></figure>
+<figure class="fig wide"><a href="/img/lathe/image1.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image1.jpg" alt="Spindle design sketch" decoding="async"></a><figcaption>Spindle design sketch</figcaption></figure>
 <h2>Machining the spindle</h2>
 <p>Concentricity drives spindle runout, so dial indicating was key. We turned the housing in one setup where possible, then dial indicated it to within half a thou before boring the second bearing seat. The shaft was supported by a live center. A small conical error remained, so we recessed between the bearing seats and turned each seat separately to a tight slip fit. Threads for the preload nut and chuck were cut with a die.</p>
-<div class="figs"><figure class="fig photo"><a href="/img/lathe/image2.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image2.jpg" alt="Boring the spindle housing" loading="lazy"></a><figcaption>Boring the spindle housing</figcaption></figure><figure class="fig photo"><a href="/img/lathe/image10.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image10.jpg" alt="Turning the spindle shaft" loading="lazy"></a><figcaption>Turning the spindle shaft</figcaption></figure></div>
+<div class="figs"><figure class="fig photo"><a href="/img/lathe/image2.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image2.jpg" alt="Boring the spindle housing" decoding="async"></a><figcaption>Boring the spindle housing</figcaption></figure><figure class="fig photo"><a href="/img/lathe/image10.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image10.jpg" alt="Turning the spindle shaft" decoding="async"></a><figcaption>Turning the spindle shaft</figcaption></figure></div>
 <h2>Spindle runout</h2>
 <p>We measured runout every 15° around the spindle, then repeated the measurements with the workpiece rotated 180° to cancel its own error. Averaging both sets gave a maximum spindle runout of <strong>0.0035"</strong>.</p>
-<figure class="fig"><a href="/img/lathe/image22.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image22.jpg" alt="Spindle runout, scaled 75× for illustration" loading="lazy"></a><figcaption>Spindle runout, scaled 75× for illustration</figcaption></figure>
+<figure class="fig"><a href="/img/lathe/image22.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image22.jpg" alt="Spindle runout, scaled 75× for illustration" decoding="async"></a><figcaption>Spindle runout, scaled 75× for illustration</figcaption></figure>
 <h2>Error modeling with HTMs</h2>
 <p>We modeled the two most error-prone assemblies, the spindle and the tool holder. The spindle was treated as a beam on bearing springs, with stiffnesses estimated from each bearing's static load capacity. Singularity functions and a compatibility relation gave the bearing deflections, and an HTM chain carried them to the cutting point. The tool holder was modeled conservatively as a cantilever. Combined, the predicted error at the workpiece was about <strong>−0.12 thou in X</strong> and <strong>0.56 thou in Y</strong>.</p>
-<figure class="fig"><a href="/img/lathe/image23.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image23.jpg" alt="Stick-figure model of the spindle and tool holder assemblies" loading="lazy"></a><figcaption>Stick-figure model of the spindle and tool holder assemblies</figcaption></figure>
+<figure class="fig"><a href="/img/lathe/image23.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image23.jpg" alt="Stick-figure model of the spindle and tool holder assemblies" decoding="async"></a><figcaption>Stick-figure model of the spindle and tool holder assemblies</figcaption></figure>
 <h2>Flexure design</h2>
 <p>The lathe uses three flexures, all water-jetted from aluminum:</p>
 <ul>
@@ -56,13 +57,13 @@
 <li><strong>Cross-slide flexure:</strong> we offset the four double-parallelogram flexures, since the slide only moves one way. That nearly doubles the range of motion with little effect on stiffness or stress.</li>
 <li><strong>Leadscrew flexure:</strong> we replaced the overly complex provided design with a much simpler 2 mm elliptical flexure that gives the same constraints, with a safety factor of 6 in FEA.</li>
 </ul>
-<div class="figs"><figure class="fig"><a href="/img/lathe/image33.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image33.jpg" alt="Offset cross-slide flexure" loading="lazy"></a><figcaption>Offset cross-slide flexure</figcaption></figure><figure class="fig"><a href="/img/lathe/image35.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image35.jpg" alt="Elliptical leadscrew flexure" loading="lazy"></a><figcaption>Elliptical leadscrew flexure</figcaption></figure></div>
+<div class="figs"><figure class="fig"><a href="/img/lathe/image33.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image33.jpg" alt="Offset cross-slide flexure" decoding="async"></a><figcaption>Offset cross-slide flexure</figcaption></figure><figure class="fig"><a href="/img/lathe/image35.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image35.jpg" alt="Elliptical leadscrew flexure" decoding="async"></a><figcaption>Elliptical leadscrew flexure</figcaption></figure></div>
 <h2>Belt and pulley drive</h2>
 <p>Test cuts showed that the theoretical ~6000 rpm was far too aggressive for a lathe this size, and about 900 rpm worked best. Working through Shigley's V-belt procedure iteratively, we chose a 2:1 drive from the 1800 rpm, ½ hp motor: 2" and 4" pulleys with a 21" type A V-belt. That gives an initial tension of 17.9 lbf and a belt life of about 368 hours.</p>
 <h2>Results</h2>
 <p>The lathe cut cleanly at 5, 10 and 15 thou depth of cut. At 20 thou the chuck fractured from torsional overload, most likely caused by tool rake angles that were too steep for a lathe this size. With a new chuck and cuts capped at 15 thou, turning ½" down to ¼" took about 30 minutes and left an excellent surface finish. The whole build came in at <strong>$247.30</strong>, under the $250 budget.</p>
 <p>What held back performance: binding between the linear rails and bushings caused by the water-jetted rail flexure, and a final-pass mistake where we read the cross-slide dial as diameter rather than radius. That left the part 10–14 thou undersize. Without it, the final error would likely have been under 3 thou.</p>
-<figure class="fig photo"><a href="/img/lathe/image39.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image39.jpg" alt="The finished part" loading="lazy"></a><figcaption>The finished part</figcaption></figure>
+<figure class="fig photo"><a href="/img/lathe/image39.jpg" target="_blank" rel="noopener"><img src="/img/lathe/image39.jpg" alt="The finished part" decoding="async"></a><figcaption>The finished part</figcaption></figure>
     </article>
     <aside class="side"><div class="box"><h4>Course</h4><p>ME 392M Precision Machine Design, UT Austin (Fall 2023)</p></div><div class="box"><h4>Team</h4><p>Six-person team</p></div><div class="box"><h4>Key numbers</h4><ul><li>Runout: 0.0035"</li><li>Modeled error: &lt;0.6 thou</li><li>Spindle speed: 900 rpm</li><li>Budget: $247.30 / $250</li></ul></div></aside>
   </div>
@@ -72,6 +73,7 @@
     <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a></span>
   </footer>
 </main>
-<script src="/flow.js?v=6"></script>
+<script src="/flow.js?v=10"></script>
+<script src="/hems3d.js?v=3"></script>
 </body>
 </html>

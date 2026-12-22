@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portable Differential Dynamic Microscopy — Jack Qiao</title>
+<meta name="description" content="Characterizing colloidal suspensions with differential dynamic microscopy (DDM) and machine learning, toward a compact microscopy platform for the ISS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=10">
+</head>
+<body data-system="lyap1">
+<canvas id="phase" aria-hidden="true"></canvas>
+<div id="eqn" class="mono" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="name" href="/">Jack Qiao</a>
+  <ul>
+    <li><a href="/#experience">Experience</a></li>
+    <li><a href="/#current">Spotlight</a></li>
+    <li><a href="/#mechatronics">Robotics</a></li>
+    <li><a href="/#hardware">Hardware</a></li>
+    <li><a href="/#software">Software</a></li>
+  </ul>
+</div></nav>
+<main class="wrap">
+  <a class="back" href="/">← All projects</a>
+  <header class="proj-head">
+    <div class="mono">// spotlight · nasa glenn research center</div>
+    <h1>Portable Differential Dynamic Microscopy</h1>
+    <p class="lede">Characterizing colloidal suspensions with differential dynamic microscopy (DDM) and machine learning, toward a compact microscopy platform for the ISS.</p>
+    <div class="skills"><span class="tag-strong">NASA GRC</span><span>Microscopy</span><span>Computer Vision</span></div>
+  </header>
+  <div class="hero-img"><img src="/img/ddm-collage.jpg" alt="Portable Differential Dynamic Microscopy"></div>
+  <div class="proj-body">
+    <article class="prose">
+<h2>Overview</h2>
+<p>Differential dynamic microscopy extracts important fluid properties, like particle size distributions, from ordinary microscope video. I worked on making DDM faster and more reliable, and on extending it from unimodal to multimodal suspensions. The long-term goal is to fit optimized DDM into an extremely compact microscopy box for the International Space Station, with all processing done strictly in software.</p>
+<h2>How DDM works</h2>
+<p>DDM takes differences between frames of a microscope video, moves them into spatial frequency with a Fourier transform, and averages them into an image structure function. Fitting that function across wave vectors <em>q</em> gives the intermediate scattering function and, from it, the fluid's properties.</p>
+<figure class="fig wide"><a href="/img/ddm/m6.png" target="_blank" rel="noopener"><img src="/img/ddm/m6.png" alt="The DDM process, from image sequence to fluid properties" decoding="async"></a><figcaption>The DDM process, from image sequence to fluid properties</figcaption></figure>
+<h2>Why DDM?</h2>
+<ul>
+<li>Greatly simplifies fluid analysis.</li>
+<li>Returns high-fidelity data from less equipment than dynamic light scattering (DLS).</li>
+<li>More scalable and adaptable to different suspensions.</li>
+</ul>
+<div class="figs"><figure class="fig"><a href="/img/ddm/m7.jpg" target="_blank" rel="noopener"><img src="/img/ddm/m7.jpg" alt="DDM: a standard microscope and camera" decoding="async"></a><figcaption>DDM: a standard microscope and camera</figcaption></figure><figure class="fig"><a href="/img/ddm/m8.jpg" target="_blank" rel="noopener"><img src="/img/ddm/m8.jpg" alt="A conventional DLS setup" decoding="async"></a><figcaption>A conventional DLS setup</figcaption></figure></div>
+<h2>Fourier image analysis</h2>
+<p>Converting images from real space to spatial frequency shows how much of each spatial frequency is present, which carries crucial information about particle intensities.</p>
+<figure class="fig"><a href="/img/ddm/fourier.png" target="_blank" rel="noopener"><img src="/img/ddm/fourier.png" alt="Gratings in real space (top) and their spatial-frequency content (bottom)" decoding="async"></a><figcaption>Gratings in real space (top) and their spatial-frequency content (bottom)</figcaption></figure>
+<h2>Goals</h2>
+<ul>
+<li>Increase the computational efficiency of DDM without sacrificing fidelity.</li>
+<li>Expand DDM reliably to multimodal suspensions.</li>
+<li>Integrate DDM alongside near-IR spectroscopy and a 3D holographic microscope in one compact package.</li>
+</ul>
+<h2>Unimodal suspensions</h2>
+<p>For a suspension with one particle size, the image structure function rises and plateaus with a single characteristic time at each <em>q</em>. Fitting each curve recovers the intermediate scattering function.</p>
+<figure class="fig"><a href="/img/ddm/m11.png" target="_blank" rel="noopener"><img src="/img/ddm/m11.png" alt="Image structure function across q, unimodal sample" decoding="async"></a><figcaption>Image structure function across q, unimodal sample</figcaption></figure><figure class="fig wide"><a href="/img/ddm/m12.png" target="_blank" rel="noopener"><img src="/img/ddm/m12.png" alt="Intermediate scattering function fits at each q, unimodal sample" decoding="async"></a><figcaption>Intermediate scattering function fits at each q, unimodal sample</figcaption></figure>
+<h2>Bimodal suspensions</h2>
+<p>With two particle sizes, each curve carries two decay times. I fit a double exponential at every <em>q</em> to separate the two populations.</p>
+<figure class="fig"><a href="/img/ddm/m13.png" target="_blank" rel="noopener"><img src="/img/ddm/m13.png" alt="Double-exponential model for bimodal suspensions" decoding="async"></a><figcaption>Double-exponential model for bimodal suspensions</figcaption></figure><figure class="fig"><a href="/img/ddm/m14.png" target="_blank" rel="noopener"><img src="/img/ddm/m14.png" alt="Image structure function across q, bimodal sample" decoding="async"></a><figcaption>Image structure function across q, bimodal sample</figcaption></figure><div class="figs"><figure class="fig"><a href="/img/ddm/m15.png" target="_blank" rel="noopener"><img src="/img/ddm/m15.png" alt="Bimodal fits at each q" decoding="async"></a><figcaption>Bimodal fits at each q</figcaption></figure><figure class="fig"><a href="/img/ddm/m16.png" target="_blank" rel="noopener"><img src="/img/ddm/m16.png" alt="Bimodal fits, second dataset" decoding="async"></a><figcaption>Bimodal fits, second dataset</figcaption></figure></div><figure class="fig wide"><a href="/img/ddm/m19.png" target="_blank" rel="noopener"><img src="/img/ddm/m19.png" alt="Fit residuals at each q" decoding="async"></a><figcaption>Fit residuals at each q</figcaption></figure>
+<h2>Making DDM deployable</h2>
+<p>I troubleshot the DDM program and turned it into a repeatable tool: each experiment now ships with a parameters file next to its raw data, which makes it much easier to organize experiments across cameras, particle sizes and modes, and to sanity-check frame rate and focal length. Next on the list was a sliding block correlator to speed up processing.</p>
+<h2>Validating against textbook data</h2>
+<p>To check the pipeline, I compared our own micrographs and results against a well-characterized textbook dataset.</p>
+<div class="figs"><figure class="fig"><a href="/img/ddm/g1.jpg" target="_blank" rel="noopener"><img src="/img/ddm/g1.jpg" alt=""Textbook" micrograph" decoding="async"></a><figcaption>"Textbook" micrograph</figcaption></figure><figure class="fig"><a href="/img/ddm/g2.jpg" target="_blank" rel="noopener"><img src="/img/ddm/g2.jpg" alt="Our micrograph" decoding="async"></a><figcaption>Our micrograph</figcaption></figure></div><div class="figs"><figure class="fig"><a href="/img/ddm/g3.png" target="_blank" rel="noopener"><img src="/img/ddm/g3.png" alt="Normalized image structure, textbook data" decoding="async"></a><figcaption>Normalized image structure, textbook data</figcaption></figure><figure class="fig"><a href="/img/ddm/g4.png" target="_blank" rel="noopener"><img src="/img/ddm/g4.png" alt="Normalized image structure, our data" decoding="async"></a><figcaption>Normalized image structure, our data</figcaption></figure><figure class="fig"><a href="/img/ddm/g5.png" target="_blank" rel="noopener"><img src="/img/ddm/g5.png" alt="Normalized image structure, second run" decoding="async"></a><figcaption>Normalized image structure, second run</figcaption></figure></div>
+<p>Extracting particle size at each <em>q</em> recovers the reference size on a clear plateau, and the gradient of the size curve shows where that plateau holds and where the data stops being trustworthy.</p>
+<div class="figs"><figure class="fig"><a href="/img/ddm/g6.png" target="_blank" rel="noopener"><img src="/img/ddm/g6.png" alt="Particle size vs. q, textbook data" decoding="async"></a><figcaption>Particle size vs. q, textbook data</figcaption></figure><figure class="fig"><a href="/img/ddm/g7.png" target="_blank" rel="noopener"><img src="/img/ddm/g7.png" alt="Size gradient vs. q, textbook data" decoding="async"></a><figcaption>Size gradient vs. q, textbook data</figcaption></figure></div><div class="figs"><figure class="fig"><a href="/img/ddm/g8.png" target="_blank" rel="noopener"><img src="/img/ddm/g8.png" alt="Particle size vs. q, our data" decoding="async"></a><figcaption>Particle size vs. q, our data</figcaption></figure><figure class="fig"><a href="/img/ddm/g9.png" target="_blank" rel="noopener"><img src="/img/ddm/g9.png" alt="Size gradient vs. q, our data" decoding="async"></a><figcaption>Size gradient vs. q, our data</figcaption></figure></div>
+<h2>Toward machine learning</h2>
+<p>To train a recurrent neural network on image structure functions, I built a data pipeline around three steps:</p>
+<ul>
+<li><strong>Augmentation:</strong> crop frames into N×N squares, rotate by 90°, 180° and 270° (DDM is rotationally invariant), and add Gaussian filters, ambient-lighting variation and SVD-based combinations for robustness to noise.</li>
+<li><strong>Normalization:</strong> take the z-score of log(DICF) at each <em>q</em> across the ensemble.</li>
+<li><strong>Organization:</strong> each experiment stores its parameters (frame rate, pixel size), raw data, and its DICF as a <em>q</em> × Δt array, plus all augmented copies, feeding an RNN with an 80/20 train/validation split.</li>
+</ul>
+<div class="figs"><figure class="fig"><a href="/img/ddm/g10.png" target="_blank" rel="noopener"><img src="/img/ddm/g10.png" alt="Normalized log(DICF), single experiment" decoding="async"></a><figcaption>Normalized log(DICF), single experiment</figcaption></figure><figure class="fig"><a href="/img/ddm/g11.png" target="_blank" rel="noopener"><img src="/img/ddm/g11.png" alt="Normalized log(DICF), ensemble" decoding="async"></a><figcaption>Normalized log(DICF), ensemble</figcaption></figure></div><figure class="fig"><a href="/img/ddm/g12.png" target="_blank" rel="noopener"><img src="/img/ddm/g12.png" alt="Machine learning workflow" decoding="async"></a><figcaption>Machine learning workflow</figcaption></figure>
+<h2>Next steps</h2>
+<ul>
+<li>Finish data augmentation and large-scale data management.</li>
+<li>Train and tune the model, then evaluate it with confusion matrices, cross-validation and F1 score.</li>
+<li>Characterize particle size distributions and the intermediate scattering function on sample data, with greatly reduced computation time.</li>
+</ul>
+    </article>
+    <aside class="side"><div class="box"><h4>Where</h4><p>NASA Glenn Research Center, Soft Matter Group</p></div><div class="box"><h4>When</h4><p>2022 – 2023</p></div><div class="box"><h4>Methods</h4><ul><li>Differential dynamic microscopy</li><li>Fourier image analysis</li><li>Curve fitting (single and double exponential)</li><li>Data augmentation</li><li>Recurrent neural networks</li></ul></div></aside>
+  </div>
+  
+  <footer>
+    <span>© 2026 Jack Qiao</span>
+    <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+</main>
+<script src="/flow.js?v=10"></script>
+<script src="/hems3d.js?v=3"></script>
+</body>
+</html>

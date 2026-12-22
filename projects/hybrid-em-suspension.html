@@ -7,7 +7,8 @@
 <meta name="description" content="Novel magnetic levitation design for hyperloop technology with Texas Guadaloop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=10">
 </head>
 <body data-system="lyap1">
 <canvas id="phase" aria-hidden="true"></canvas>
@@ -30,21 +31,30 @@
     <p class="lede">Novel magnetic levitation design for hyperloop technology with Texas Guadaloop.</p>
     <div class="skills"><span class="tag-strong">Maglev</span><span>Control System Design</span><span>Electromagnetics</span><span>Power Electronics</span></div>
   </header>
-  <div class="hero-img"><img src="/img/hems.jpg" alt="Hybrid Electromagnetic Suspension"></div>
+  <div class="hero-sim"><canvas class="sim3d" data-sim="/img/hems-sim.json" aria-label="3D replay of the HEMS digital twin simulation"></canvas></div>
   <div class="proj-body">
     <article class="prose">
 <h2>Overview</h2>
-<p>A hybrid electromagnetic suspension (HEMS) concept for hyperloop pods, developed with <a href="https://www.guadaloop.com/" target="_blank" rel="noopener">Texas Guadaloop</a>.</p>
-<p class="note">Full write-up coming soon.</p>
+<p>A hybrid electromagnetic suspension (HEMS) for hyperloop pods, developed with <a href="https://www.guadaloop.com/" target="_blank" rel="noopener">Texas Guadaloop</a>. Each yoke combines a permanent magnet with an electromagnet coil: the magnet carries the pod's weight, and the coil only has to stabilize it. That keeps the steady-state power draw close to zero.</p>
+<h2>Digital twin</h2>
+<p>I built a MATLAB digital twin of the pod to design and test the levitation controller before running it on hardware. It models full six-degree-of-freedom rigid-body dynamics for a 43 kg pod hanging from four HEMS yokes under a steel track, with:</p>
+<ul>
+<li>a magnetic-circuit force model F(i, z) for each yoke, including the permanent magnet's coercivity and a 500-turn coil;</li>
+<li>coil electrical dynamics (resistance and inductance) with voltage limits;</li>
+<li>an attitude and gap controller, plus random vertical disturbance forces.</li>
+</ul>
+<p>The animation above replays the simulation output. The pod starts 30% below its reference gap with an initial tilt and spin. The controller pulls all four gaps to the 11.85 mm equilibrium, where the permanent magnets alone hold the pod, within two seconds. The coil currents then settle near zero.</p>
+<p class="note">The 3D replay exaggerates the air gaps 8× so millimeter-scale motion is visible.</p>
     </article>
-    <aside class="side"><div class="box"><h4>Team</h4><p><a href="https://www.guadaloop.com/" target="_blank" rel="noopener">Texas Guadaloop ↗</a></p></div><div class="box"><h4>Status</h4><p>In progress</p></div></aside>
+    <aside class="side"><div class="box"><h4>Team</h4><p><a href="https://www.guadaloop.com/" target="_blank" rel="noopener">Texas Guadaloop ↗</a></p></div><div class="box"><h4>Simulation</h4><ul><li>Pod mass: 43 kg</li><li>Reference gap: 11.85 mm</li><li>Settling: under 2 s</li><li>Steady-state current: ~0 A</li></ul></div><div class="box"><h4>Status</h4><p>In progress</p></div></aside>
   </div>
-  
+  <section class="media"><h2>Demo</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/guSZPlWsTD4" title="Project video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></section>
   <footer>
     <span>© 2026 Jack Qiao</span>
     <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a></span>
   </footer>
 </main>
-<script src="/flow.js?v=6"></script>
+<script src="/flow.js?v=10"></script>
+<script src="/hems3d.js?v=3"></script>
 </body>
 </html>

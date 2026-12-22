@@ -116,3 +116,13 @@
 a.role-link { display:block; transition:border-color .2s, transform .2s; }
 a.role-link:hover { border-color:var(--accent); transform:translateY(-2px); }
 .role .more { display:block; margin-top:14px; font-size:13px; color:var(--accent); }
+.thumb canvas { width:100%; height:100%; display:block; }
+.hero-sim { border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--card); }
+.hero-sim canvas { width:100%; height:min(56vw, 460px); display:block; }
+/* Unlinked projects (photo + title only): sorted last, folded behind a toggle */
+.card.wip { cursor:default; }
+.card.wip .skills .tag-strong { display:none; }
+.wip-count { color:var(--muted); margin-left:6px; }
+section:not(.show-wip) .card.wip { display:none; }
+.wip-toggle { display:block; margin:18px auto 0; font:13px 'JetBrains Mono', monospace; color:var(--muted); background:var(--card); border:1px dashed var(--line); border-radius:99px; padding:8px 18px; cursor:pointer; transition:color .2s, border-color .2s; }
+.wip-toggle:hover { color:var(--accent); border-color:var(--accent); }
