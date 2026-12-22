@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.excerpt | default: page.description | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=11">
+{% feed_meta %}
+</head>
+<body data-system="{{ page.system | default: 'pendulum' }}">
+{% unless page.url contains "/blog/" %}<canvas id="phase" aria-hidden="true"></canvas>
+<div id="eqn" class="mono" aria-hidden="true"></div>{% endunless %}
+<nav><div class="wrap">
+  <a class="name" href="/">Jack Qiao</a>
+  <ul>
+    <li><a href="/"{% if page.url == "/" %} class="here"{% endif %}>About</a></li>
+    <li><a href="/portfolio/">Portfolio</a></li>
+    <li><a href="/blog/"{% if page.url contains "/blog/" %} class="here"{% endif %}>Blog</a></li>
+  </ul>
+</div></nav>
+<main class="wrap">
+{{ content }}
+</main>
+{% unless page.url contains "/blog/" %}<script src="/flow.js?v=12"></script>{% endunless %}
+</body>
+</html>

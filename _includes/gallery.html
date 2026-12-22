@@ -1,0 +1,1 @@
+{% assign imgs = include.images | split: "," %}<div class="gallery">{% for src in imgs %}{% assign s = src | strip %}<a href="{{ s }}" target="_blank" rel="noopener"><img src="{{ s }}" alt="" loading="lazy"></a>{% endfor %}</div>{% if include.caption %}<p class="gallery-cap">{{ include.caption }}</p>{% endif %}

@@ -1,0 +1,1 @@
+<figure class="embed"><video src="{{ include.src }}" {% if include.loop %}autoplay muted loop playsinline{% else %}controls playsinline preload="metadata"{% endif %}{% if include.poster %} poster="{{ include.poster }}"{% endif %}></video>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

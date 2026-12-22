@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<a class="back" href="/blog/">← All posts</a>
+<article class="post">
+  <header class="post-head">
+    <div class="mono">// {{ page.date | date: "%B %-d, %Y" }}{% if page.tags.size > 0 %} · {{ page.tags | join: " · " }}{% endif %}</div>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
+  </header>
+  {% if page.cover %}<div class="hero-img"><img src="{{ page.cover }}" alt="{{ page.cover_alt | default: page.title }}"></div>{% endif %}
+  <div class="prose post-body">
+{{ content }}
+  </div>
+  <nav class="post-nav">
+    {% if page.previous %}<a href="{{ page.previous.url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url }}">{{ page.next.title }} →</a>{% endif %}
+  </nav>
+</article>

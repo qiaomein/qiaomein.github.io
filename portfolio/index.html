@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Jack Qiao</title>
+<meta name="description" content="Engineering portfolio of Jack Qiao: controls, mechatronics, maglev and software projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=11">
+</head>
+<body>
+<canvas id="phase" aria-hidden="true"></canvas>
+<div id="eqn" class="mono" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="name" href="/">Jack Qiao</a>
+  <ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#current">Spotlight</a></li>
+    <li><a href="#mechatronics">Robotics</a></li>
+    <li><a href="#hardware">Hardware</a></li>
+    <li><a href="#software">Software</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap">
+  <header>
+    <div class="mono">// jack qiao — engineering portfolio</div>
+    <h1>A compilation of my<br><span class="hl">favorite projects.</span></h1>
+    <p>Reliability engineer at Base Power. Controls, mechatronics, hardware, and software.</p>
+    <div class="links">
+      <a href="https://github.com/qiaomein" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:jackqiao2002@gmail.com">Email ↗</a>
+    </div>
+  </header>
+  <section id="experience">
+    <div class="sec-head"><h2>Experience</h2><span class="mono">02</span></div>
+    <div class="roles">
+      <div class="role">
+        <div class="mono">2026 – Present</div>
+        <h3>Reliability Engineer</h3>
+        <a class="co" href="https://www.basepowercompany.com" target="_blank" rel="noopener">Base Power Company ↗</a>
+        <p>Everything related to making sure our hardware keeps its high quality for many years to come.</p>
+        <div class="skills"><span>Reliability Testing</span><span>Root-Cause Analysis</span><span>Pareto Analysis</span><span>Power Electronics</span></div>
+      </div>
+      <div class="role">
+        <div class="mono">2025 – 2026</div>
+        <h3>Starlink Insource PCB Manufacturing Engineer</h3>
+        <a class="co" href="https://www.spacex.com" target="_blank" rel="noopener">SpaceX ↗</a>
+        <p>Automated and optimized the layup, lamination, and drilling processes for in-house PCB manufacturing.</p>
+        <div class="skills"><span>PCB Manufacturing</span><span>Root-Cause Analysis</span><span>Pareto Analysis</span><span>Embedded Systems</span></div>
+      </div>
+    </div>
+  </section>
+  <div id="sections"></div>
+  <section id="skills">
+    <div class="sec-head"><h2>Skills</h2><span class="mono">19</span></div>
+    <div class="skillgrid">
+      <div><h4>Controls &amp; Estimation</h4><div class="skills"><span>Control System Design</span><span>Stability Analysis</span><span>State Estimation</span><span>System Identification</span><span>Sensor Fusion</span></div></div>
+      <div><h4>Reliability</h4><div class="skills"><span>Reliability Testing</span><span>Root-Cause Analysis</span><span>Pareto Analysis</span></div></div>
+      <div><h4>Electrical</h4><div class="skills"><span>Embedded Systems</span><span>Power Electronics</span><span>Electromagnetics</span></div></div>
+      <div><h4>Mechanical</h4><div class="skills"><span>Mechanical Design</span><span>CNC Machining</span><span>FEA</span><span>P&amp;ID</span></div></div>
+      <div><h4>Software</h4><div class="skills"><span>Software Development</span><span>Machine Learning</span></div></div>
+      <div><h4>Imaging</h4><div class="skills"><span>Computer Vision</span><span>Microscopy</span></div></div>
+    </div>
+  </section>
+  <footer>
+    <span>© 2026 Jack Qiao</span>
+    <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a><a href="#">Email</a></span>
+  </footer>
+</main>
+
+<script>
+// ── Skill library ──────────────────────────────────────────────
+// Tag a project by adding keys from this list to its `skills`.
+// To add a new skill, add a line here; it can then be used anywhere.
+const SKILLS = {
+  controls:  'Control System Design',
+  stability: 'Stability Analysis',
+  estimation:'State Estimation',
+  fusion:    'Sensor Fusion',
+  reliability:'Reliability Testing',
+  rca:       'Root-Cause Analysis',
+  pareto:    'Pareto Analysis',
+  embedded:  'Embedded Systems',
+  power:     'Power Electronics',
+  em:        'Electromagnetics',
+  mech:      'Mechanical Design',
+  cnc:       'CNC Machining',
+  pid:       'P&ID',
+  cv:        'Computer Vision',
+  microscopy:'Microscopy',
+  sysid:     'System Identification',
+  fea:       'FEA',
+  swdev:     'Software Development',
+  ml:        'Machine Learning',
+};
+
+// ── Projects ───────────────────────────────────────────────────
+// title, desc (optional), img (in img/; .mp4/.webm plays as video),
+// link (optional; no link = folded under "more projects"), tag (optional label), skills (keys above)
+const sections = [
+  { id:'current', title:'Spotlighted Projects', featured:true, items:[
+    { title:'Hybrid Electromagnetic Suspension', desc:'Novel magnetic levitation design for hyperloop technology with Texas Guadaloop.', img:'sim:hems', link:'/projects/hybrid-em-suspension.html', tag:'Maglev', skills:['controls','em','power'] },
+    { title:'Portable Differential Dynamic Microscopy', desc:'Data-driven approach to increase fidelity and expedite microscopy in microgravity with NASA Glenn Research Center.', img:'ddm-collage.jpg', link:'/projects/ddm-microscopy.html', tag:'NASA GRC', skills:['microscopy','cv'] },
+  ]},
+  { id:'mechatronics', title:'Mechatronics & Robotics', items:[
+    { title:'1 DOF Latte Art Drawing Mechanism', img:'latte.png', link:'https://wikis.utexas.edu/display/RMD/Latte+Art+Robot', skills:['mech','controls'] },
+    { title:'Vertical Position Control of Nanorods via Computer Vision', img:'nanowire.png', skills:['cv','controls'] },
+    { title:'Custom RC Car', img:'rccar.png', skills:['embedded','mech'] },
+    { title:'Photosensitivity Glasses', img:'glasses.png', skills:['embedded'] },
+    { title:'Modular Sensor Platform Vacuum Robot', desc:'Nvidia Jetson', img:'vacuum.jpg', skills:['fusion','embedded'] },
+    { title:'Levitating Ball Position Control System', img:'pingpong.png', skills:['controls'] },
+    { title:'LQR Controller Design for Mini Segway', img:'segway.png', link:'/projects/lqr-segway.html', skills:['controls','stability','estimation'] },
+    { title:'Propeller Phase Sync for Passive Noise Cancellation', img:'prop.png', link:'/projects/prop-phase-sync.html', skills:['controls','embedded'] },
+    { title:'Custom Magnetic Levitation with PD Control', img:'maglev.png', link:'/projects/maglev-pd.html', skills:['controls','em'] },
+    { title:'Autonomous Mini Basketball Shooting Robot', img:'wobot.png', skills:['mech','embedded'] },
+    { title:'Mini Windmill Generator', img:'windmill.png', skills:['mech','power'] },
+    { title:'Economical Emergency Medical Delivery Drone', img:'drone.png', skills:['mech','embedded'] },
+  ]},
+  { id:'hardware', title:'Hardware & Manufacturing', items:[
+    { title:'Custom Desktop Manual Lathe', desc:'Designed, modeled and machined a desktop lathe holding 0.0035" spindle runout.', img:'lathe.png', link:'/projects/desktop-lathe.html', skills:['mech','cnc','fea'] },
+    { title:'Linear Halbach Array for Electrodynamic Suspension', img:'halbach.png', skills:['em','mech'] },
+    { title:'Pneumatics Board for Air Bearing Levitation', img:'pneumatics.png', skills:['pid'] },
+  ]},
+  { id:'software', title:'Software & Simulations', items:[
+    { title:'Estimating Thermal Properties with the DRU Plus', desc:'Real-time thermal modeling and system identification at Halliburton.', img:'halliburton/image113.png', link:'/projects/halliburton-thermal.html', tag:'Halliburton', skills:['sysid','estimation'] },
+    { title:'Boat Trajectory Classification', img:'boat.jpg', link:'/projects/boat-trajectory.html', skills:['ml'] },
+    { title:'Characterizing Polymers with Elongation Rheometry', img:'rheo.png', link:'https://github.com/qiaomein/coffee-stain-NASA', skills:['cv'] },
+    { title:'Webscraping Type Racing Game', img:'typing.png', link:'https://github.com/qiaomein/typing_game', skills:['swdev'] },
+    { title:'Custom AdaBoost Face Detector', img:'face.png', skills:['cv'] },
+    { title:'Mental Math Game', img:'numsense.png', link:'https://github.com/qiaomein/numbersense', skills:['swdev'] },
+  ]},
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('sections').innerHTML = sections.map(s => `
+  <section id="${s.id}">
+    <div class="sec-head"><h2>${s.title}</h2><span class="mono">${String(s.items.filter(i => i.link).length).padStart(2,'0')}${s.items.some(i => !i.link) ? ` <span class="wip-count">+${s.items.filter(i => !i.link).length} more</span>` : ''}</span></div>
+    <div class="grid${s.featured ? ' featured' : ''}">
+      ${[...s.items].sort((a, b) => !a.link - !b.link).map(({ title:t, desc:d, img, link:href, tag, skills = [] }) => {
+        const tagName = href ? 'a' : 'div';
+        const attrs = !href ? '' : href.startsWith('/') ? ` href="${href}"` : ` href="${href}" target="_blank" rel="noopener"`;
+        const chips = skills.map(k => { if (!SKILLS[k]) console.warn('Unknown skill key:', k, 'on', t); return `<span>${esc(SKILLS[k] || k)}</span>`; }).join('');
+        return `<${tagName} class="card${href ? '' : ' wip'}"${attrs}>
+          <div class="thumb">${img.startsWith('sim:') ? `<canvas class="sim3d" data-sim="/img/hems-sim.json" data-hud="off" aria-label="${esc(t)}: 3D simulation replay"></canvas>` : /\.(mp4|webm)$/.test(img) ? `<video src="/img/${img}" autoplay muted loop playsinline aria-label="${esc(t)}"></video>` : `<img src="/img/${img}" alt="${esc(t)}" loading="lazy">`}</div>
+          <div class="body">
+            <h3>${esc(t)}${href ? `<span class="arrow">${href.startsWith('/') ? '→' : '↗'}</span>` : ''}</h3>
+            ${d ? `<p>${esc(d)}</p>` : ''}
+            <div class="skills">${tag ? `<span class="tag-strong">${esc(tag)}</span>` : ''}${chips}</div>
+          </div>
+        </${tagName}>`;
+      }).join('')}
+    </div>
+    ${(n => n ? `<button class="wip-toggle" type="button" aria-expanded="false" data-n="${n}">Show ${n} more project${n > 1 ? 's' : ''} <span aria-hidden="true">↓</span></button>` : '')(s.items.filter(i => !i.link).length)}
+  </section>`).join('');
+// Unlinked projects (no write-up) stay hidden until their section's toggle is pressed.
+document.querySelectorAll('.wip-toggle').forEach(btn => btn.addEventListener('click', () => {
+  const sec = btn.closest('section'), open = sec.classList.toggle('show-wip'), n = btn.dataset.n;
+  btn.setAttribute('aria-expanded', open);
+  btn.innerHTML = open ? `Show fewer <span aria-hidden="true">↑</span>` : `Show ${n} more project${n > 1 ? 's' : ''} <span aria-hidden="true">↓</span>`;
+}));
+</script>
+<script src="/flow.js?v=12"></script>
+<script src="/hems3d.js?v=3"></script>
+</body>
+</html>

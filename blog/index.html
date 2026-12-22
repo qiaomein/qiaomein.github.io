@@ -1,0 +1,28 @@
+---
+layout: default
+title: Blog
+system: lyap2
+---
+<header class="blog-head">
+  <div class="blog-cover"><img src="/img/blog/cover.jpg" alt="Jack Qiao at night on an empty street"></div>
+  <div>
+    <div class="mono">// thoughts, photos, half-baked ideas</div>
+    <h1>Blog</h1>
+    <p class="lede">Where I dump thoughts and photos. Unpolished on purpose.</p>
+    <a class="pdf-link" href="/blog/feed.xml">RSS feed ↗</a>
+  </div>
+</header>
+<section class="post-list">
+  {% for post in site.posts %}
+  <a class="post-item" href="{{ post.url }}">
+    {% if post.cover %}<img src="{{ post.cover }}" alt="" loading="lazy">{% endif %}
+    <div>
+      <div class="mono">{{ post.date | date: "%b %-d, %Y" }}{% if post.tags.size > 0 %} · {{ post.tags | join: " · " }}{% endif %}</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.subtitle | default: post.excerpt | strip_html | truncate: 160 }}</p>
+    </div>
+  </a>
+  {% else %}
+  <p class="note">No posts yet.</p>
+  {% endfor %}
+</section>

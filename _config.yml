@@ -1,0 +1,19 @@
+# Jekyll config (GitHub Pages builds this automatically on push).
+title: Jack Qiao
+description: Engineering portfolio and blog of Jack Qiao.
+url: https://qiaomein.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+permalink: /blog/:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+feed:
+  path: blog/feed.xml
+exclude:
+  - README.md
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - serve.sh

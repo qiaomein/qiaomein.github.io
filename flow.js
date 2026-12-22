@@ -10,7 +10,22 @@
     // Classic Lyapunov stability examples (V is the Lyapunov function, V̇ < 0 away from the origin)
     lyap1:    { name:'lyapunov · V = x² + y²', eq:'ẋ = −x³ + y,  ẏ = −x − y³   V̇ = −2(x⁴ + y⁴)', f:(x,y)=>[-x*x*x + y, -x - y*y*y] },
     lyap2:    { name:'lyapunov · V = x⁴/4 + y²/2', eq:'ẋ = y,  ẏ = −x³ − y   V̇ = −y²', f:(x,y)=>[y, -x*x*x - y] },
+    // Exotic nonlinear behaviour; the home page picks one at random (data-system="random").
+    // sc(kx, ky, speed, g): draw field g stretched kx×/ky× on screen, sped up by `speed`, with fast regions capped so the structure stays readable.
+    canard:   { name:'canard explosion · ε = 0.1', eq:'εẋ = y − (x³/3 − x),  ẏ = 0.99 − x',
+                f:sc(1.5, 3, 1, (x,y)=>[(y - (x*x*x/3 - x))/0.1, 0.99 - x]) },
+    homoclinic:{ name:'homoclinic orbit', eq:'ẋ = y,  ẏ = x − x²/1.5 − 0.02y',
+                f:sc(2.3, 2.3, 2.5, (x,y)=>{ x += 1.1; return [y, x - x*x/1.5 - 0.02*y]; }) },
+    tb:       { name:'takens–bogdanov · λ₁ = λ₂ = 0', eq:'ẋ = y,  ẏ = x² − xy',
+                f:sc(1.4, 1.4, 1, (x,y)=>[y, x*x - x*y]) },
+    subhopf:  { name:'subcritical hopf · fold of cycles', eq:'ṙ = −0.2r + r³ − r⁵,  θ̇ = 1',
+                f:sc(2.4, 2.4, 1.5, (x,y)=>{ const r2 = x*x + y*y, g = -0.2 + r2 - r2*r2; return [x*g - y, y*g + x]; }) },
   };
+  function sc(kx, ky, speed, g) { return (x, y) => { const [a, b] = g(x/kx, y/ky); let u = a*kx*speed, v = b*ky*speed; const m = Math.hypot(u, v), cap = 2.6; if (m > cap) { u *= cap/m; v *= cap/m; } return [u, v]; }; }
+  const exotic = ['canard', 'homoclinic', 'tb', 'subhopf'];
+  const forced = new URLSearchParams(location.search).get('sys');   // e.g. /?sys=canard to preview one
+  if (forced in systems) document.body.dataset.system = forced;
+  else if (document.body.dataset.system === 'random') document.body.dataset.system = exotic[Math.floor(Math.random()*exotic.length)];
   const bySection = { top:'pendulum', experience:'pendulum', current:'lyap1', mechatronics:'vdp', hardware:'duffing', software:'lyap2', skills:'pendulum' };
   const home = systems[document.body.dataset.system] || systems.pendulum;
   let from = home, to = home, blend = 1;
