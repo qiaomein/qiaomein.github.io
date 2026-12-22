@@ -47,6 +47,9 @@
   .links a:hover { color:var(--fg); border-color:var(--fg); }
   .roles { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px; }
   .role { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; }
+  .card .skills { margin-top:10px; gap:5px; }
+  .card .skills span { font-size:10px; padding:2px 7px; }
+  .card .skills .tag-strong { background:var(--accent); color:var(--card); }
   .skillgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; }
   .skillgrid > div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
   .skillgrid h4 { font-size:14px; font-weight:600; }
@@ -71,7 +74,8 @@
   @media (max-width:640px) { #eqn { display:none; } }
   footer { padding:48px 0 64px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
   footer a:hover { color:var(--fg); }
-  @media (max-width:520px) { .grid.featured { grid-template-columns:1fr; } nav ul { gap:16px; } }
+  nav .name { white-space:nowrap; margin-right:20px; }
+  @media (max-width:640px) { .grid.featured { grid-template-columns:1fr; } nav ul { gap:16px; overflow-x:auto; scrollbar-width:none; white-space:nowrap; mask-image:linear-gradient(90deg,#000 85%,transparent); padding-right:24px; } nav ul::-webkit-scrollbar { display:none; } }
 </style>
 </head>
 <body>
@@ -96,9 +100,8 @@
     <p>Reliability engineer at Base Power. Controls, mechatronics, hardware, and software.</p>
     <div class="links">
       <a href="https://github.com/qiaomein" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a href="#">Email ↗</a>
-      <a href="#" target="_blank" rel="noopener">Resume ↗</a>
     </div>
   </header>
   <section id="experience">
@@ -133,42 +136,66 @@
   </section>
   <footer>
     <span>© 2026 Jack Qiao</span>
-    <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a></span>
+    <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a><a href="#">Email</a></span>
   </footer>
 </main>
 
 <script>
 const W = 'https://jackqiao.weebly.com/';
+// ── Skill library ──────────────────────────────────────────────
+// Tag a project by adding keys from this list to its `skills`.
+// To add a new skill, add a line here; it can then be used anywhere.
+const SKILLS = {
+  controls:  'Control System Design',
+  stability: 'Stability Analysis',
+  estimation:'State Estimation',
+  fusion:    'Sensor Fusion',
+  reliability:'Reliability Testing',
+  rca:       'Root-Cause Analysis',
+  pareto:    'Pareto Analysis',
+  embedded:  'Embedded Systems',
+  power:     'Power Electronics',
+  em:        'Electromagnetics',
+  mech:      'Mechanical Design',
+  cnc:       'CNC Machining',
+  pid:       'P&ID',
+  cv:        'Computer Vision',
+  microscopy:'Microscopy',
+};
+
+// ── Projects ───────────────────────────────────────────────────
+// title, desc (optional), img (in img/; .mp4/.webm plays as video),
+// link (optional; no link = WIP), tag (optional label), skills (keys above)
 const sections = [
   { id:'current', title:'Spotlighted Projects', featured:true, items:[
-    ['Hybrid Electromagnetic Suspension','Novel magnetic levitation design for hyperloop technology with Texas Guadaloop.','hems.jpg', W+'hems.html','Maglev'],
-    ['Portable Differential Dynamic Microscopy','Data-driven approach to increase fidelity and expedite microscopy in microgravity with NASA Glenn Research Center.','ddm.png','https://www.nasa.gov/glenn/','NASA GRC'],
+    { title:'Hybrid Electromagnetic Suspension', desc:'Novel magnetic levitation design for hyperloop technology with Texas Guadaloop.', img:'hems.jpg', link:W+'hems.html', tag:'Maglev', skills:['controls','em','power'] },
+    { title:'Portable Differential Dynamic Microscopy', desc:'Data-driven approach to increase fidelity and expedite microscopy in microgravity with NASA Glenn Research Center.', img:'ddm.png', link:'https://www.nasa.gov/glenn/', tag:'NASA GRC', skills:['microscopy','cv'] },
   ]},
   { id:'mechatronics', title:'Mechatronics & Robotics', items:[
-    ['1 DOF Latte Art Drawing Mechanism','','latte.png','https://wikis.utexas.edu/display/RMD/Latte+Art+Robot'],
-    ['Vertical Position Control of Nanorods via Computer Vision','','nanowire.png'],
-    ['Custom RC Car','','rccar.png'],
-    ['Photosensitivity Glasses','','glasses.png'],
-    ['Modular Sensor Platform Vacuum Robot','Nvidia Jetson','vacuum.jpg'],
-    ['Levitating Ball Position Control System','','pingpong.png'],
-    ['LQR Controller Design for Mini Segway','','segway.png', W+'lqr-inv-pend.html'],
-    ['Propeller Phase Sync for Passive Noise Cancellation','','prop.png', W+'silent-prop-drone.html'],
-    ['Custom Magnetic Levitation with PD Control','','maglev.png', W+'maglev.html'],
-    ['Autonomous Mini Basketball Shooting Robot','','wobot.png'],
-    ['Mini Windmill Generator','','windmill.png'],
-    ['Economical Emergency Medical Delivery Drone','','drone.png'],
+    { title:'1 DOF Latte Art Drawing Mechanism', img:'latte.png', link:'https://wikis.utexas.edu/display/RMD/Latte+Art+Robot', skills:['mech','controls'] },
+    { title:'Vertical Position Control of Nanorods via Computer Vision', img:'nanowire.png', skills:['cv','controls'] },
+    { title:'Custom RC Car', img:'rccar.png', skills:['embedded','mech'] },
+    { title:'Photosensitivity Glasses', img:'glasses.png', skills:['embedded'] },
+    { title:'Modular Sensor Platform Vacuum Robot', desc:'Nvidia Jetson', img:'vacuum.jpg', skills:['fusion','embedded'] },
+    { title:'Levitating Ball Position Control System', img:'pingpong.png', skills:['controls'] },
+    { title:'LQR Controller Design for Mini Segway', img:'segway.png', link:W+'lqr-inv-pend.html', skills:['controls','stability','estimation'] },
+    { title:'Propeller Phase Sync for Passive Noise Cancellation', img:'prop.png', link:W+'silent-prop-drone.html', skills:['controls','embedded'] },
+    { title:'Custom Magnetic Levitation with PD Control', img:'maglev.png', link:W+'maglev.html', skills:['controls','em'] },
+    { title:'Autonomous Mini Basketball Shooting Robot', img:'wobot.png', skills:['mech','embedded'] },
+    { title:'Mini Windmill Generator', img:'windmill.png', skills:['mech','power'] },
+    { title:'Economical Emergency Medical Delivery Drone', img:'drone.png', skills:['mech','embedded'] },
   ]},
   { id:'hardware', title:'Hardware & Manufacturing', items:[
-    ['Custom Desktop Manual Lathe','','lathe.png'],
-    ['Linear Halbach Array for Electrodynamic Suspension','','halbach.png'],
-    ['Pneumatics Board for Air Bearing Levitation','','pneumatics.png'],
+    { title:'Custom Desktop Manual Lathe', img:'lathe.png', skills:['cnc','mech'] },
+    { title:'Linear Halbach Array for Electrodynamic Suspension', img:'halbach.png', skills:['em','mech'] },
+    { title:'Pneumatics Board for Air Bearing Levitation', img:'pneumatics.png', skills:['pid'] },
   ]},
   { id:'software', title:'Software & Simulations', items:[
-    ['Boat Trajectory Classification','','boat.jpg', W+'phishing.html'],
-    ['Characterizing Polymers with Elongation Rheometry','','rheo.png','https://github.com/qiaomein/coffee-stain-NASA'],
-    ['Webscraping Type Racing Game','','typing.png','https://github.com/qiaomein/typing_game'],
-    ['Custom AdaBoost Face Detector','','face.png'],
-    ['Mental Math Game','','numsense.png','https://github.com/qiaomein/numbersense'],
+    { title:'Boat Trajectory Classification', img:'boat.jpg', link:W+'phishing.html', skills:[] },
+    { title:'Characterizing Polymers with Elongation Rheometry', img:'rheo.png', link:'https://github.com/qiaomein/coffee-stain-NASA', skills:['cv'] },
+    { title:'Webscraping Type Racing Game', img:'typing.png', link:'https://github.com/qiaomein/typing_game', skills:[] },
+    { title:'Custom AdaBoost Face Detector', img:'face.png', skills:['cv'] },
+    { title:'Mental Math Game', img:'numsense.png', link:'https://github.com/qiaomein/numbersense', skills:[] },
   ]},
 ];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -176,15 +203,16 @@ document.getElementById('sections').innerHTML = sections.map(s => `
   <section id="${s.id}">
     <div class="sec-head"><h2>${s.title}</h2><span class="mono">${String(s.items.length).padStart(2,'0')}</span></div>
     <div class="grid${s.featured ? ' featured' : ''}">
-      ${s.items.map(([t, d, img, href, tag]) => {
+      ${s.items.map(({ title:t, desc:d, img, link:href, tag, skills = [] }) => {
         const tagName = href ? 'a' : 'div';
         const attrs = href ? ` href="${href}" target="_blank" rel="noopener"` : '';
+        const chips = skills.map(k => { if (!SKILLS[k]) console.warn('Unknown skill key:', k, 'on', t); return `<span>${esc(SKILLS[k] || k)}</span>`; }).join('');
         return `<${tagName} class="card"${attrs}>
           <div class="thumb">${/\.(mp4|webm)$/.test(img) ? `<video src="img/${img}" autoplay muted loop playsinline aria-label="${esc(t)}"></video>` : `<img src="img/${img}" alt="${esc(t)}" loading="lazy">`}</div>
           <div class="body">
             <h3>${esc(t)}${href ? '<span class="arrow">↗</span>' : ''}</h3>
             ${d ? `<p>${esc(d)}</p>` : ''}
-            ${tag ? `<span class="tag">${tag}</span>` : (!href ? '<span class="tag">WIP</span>' : '')}
+            <div class="skills">${tag ? `<span class="tag-strong">${esc(tag)}</span>` : (!href ? '<span class="tag-strong">WIP</span>' : '')}${chips}</div>
           </div>
         </${tagName}>`;
       }).join('')}
