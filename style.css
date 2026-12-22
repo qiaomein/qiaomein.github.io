@@ -101,3 +101,14 @@
 .doc img { width:100%; max-height:560px; object-fit:cover; object-position:top; display:block; border-bottom:1px solid var(--line); background:#fff; }
 .doc-cta { display:block; padding:14px 18px; font-size:14px; color:var(--accent); }
 .video.short { aspect-ratio:9/16; max-width:360px; }
+.figs { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin:18px 0 8px; }
+.fig { margin:18px 0 8px; } .figs .fig { margin:0; }
+.fig img { width:100%; display:block; border-radius:10px; border:1px solid var(--line); background:#fff; max-height:420px; object-fit:contain; }
+.fig.wide img { max-height:none; }
+.fig figcaption { font:11px 'JetBrains Mono', monospace; color:var(--muted); margin-top:6px; }
+.redacted { aspect-ratio:4/3; border-radius:10px; background:#000; display:grid; place-items:center; }
+.redacted span { font:11px 'JetBrains Mono', monospace; color:#fff; letter-spacing:.08em; border:1px solid #fff4; padding:4px 10px; border-radius:99px; }
+.prose strong { color:var(--fg); font-weight:500; }
+a.role-link { display:block; transition:border-color .2s, transform .2s; }
+a.role-link:hover { border-color:var(--accent); transform:translateY(-2px); }
+.role .more { display:block; margin-top:14px; font-size:13px; color:var(--accent); }
