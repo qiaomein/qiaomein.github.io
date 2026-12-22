@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LQR Controller Design for Mini Segway — Jack Qiao</title>
+<meta name="description" content="System identification, dynamics modeling, and LQR control to balance an underactuated mini segway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-system="pendulum">
+<canvas id="phase" aria-hidden="true"></canvas>
+<div id="eqn" class="mono" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="name" href="/">Jack Qiao</a>
+  <ul>
+    <li><a href="/#experience">Experience</a></li>
+    <li><a href="/#current">Spotlight</a></li>
+    <li><a href="/#mechatronics">Robotics</a></li>
+    <li><a href="/#hardware">Hardware</a></li>
+    <li><a href="/#software">Software</a></li>
+  </ul>
+</div></nav>
+<main class="wrap">
+  <a class="back" href="/">← All projects</a>
+  <header class="proj-head">
+    <div class="mono">// mechatronics & robotics</div>
+    <h1>LQR Controller Design for Mini Segway</h1>
+    <p class="lede">System identification, dynamics modeling, and LQR control to balance an underactuated mini segway.</p>
+    <div class="skills"><span>Control System Design</span><span>Stability Analysis</span><span>State Estimation</span></div>
+  </header>
+  <div class="hero-img"><img src="/img/segway.png" alt="LQR Controller Design for Mini Segway"></div>
+  <div class="proj-body">
+    <article class="prose">
+<h2>Overview</h2>
+<p>This project was inspired by the graduate course <em>Automatic Control Systems Lab</em>. The <a href="https://minseg.com/" target="_blank" rel="noopener">mini segway hardware</a> was proprietary and I had no access to its preset controller, so I designed my own LQR controller.</p>
+<h2>Approach</h2>
+<ol>
+<li>Empirically identified the system parameters.</li>
+<li>Modeled the dynamics of the inverted pendulum on wheels.</li>
+<li>Designed an LQR controller with actuator effort and underactuation in mind.</li>
+</ol>
+<h2>Result</h2>
+<p>The controller not only stabilized the robot, but also kept its position within a local region at steady state. The full design process is documented in the report below.</p>
+    </article>
+    <aside class="side"><div class="box"><h4>Course</h4><p>Automatic Control Systems Lab (graduate)</p></div><div class="box"><h4>Hardware</h4><p><a href="https://minseg.com/" target="_blank" rel="noopener">MinSeg mini segway ↗</a></p></div><div class="box"><h4>Documents</h4><p><a href="/docs/lqr-segway-report.pdf" target="_blank" rel="noopener">Design report (PDF) ↗</a></p></div></aside>
+  </div>
+  <section class="media"><h2>Demo</h2><div class="video short"><iframe src="https://www.youtube-nocookie.com/embed/rw2DBsv7uvE" title="Project video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></section><section class="media"><h2>Report</h2><a class="doc" href="/docs/lqr-segway-report.pdf" target="_blank" rel="noopener"><img src="/img/lqr-segway-report-p1.png" alt="First page of the report" loading="lazy"><span class="doc-cta">Open the full report (PDF) ↗</span></a></section>
+  <footer>
+    <span>© 2026 Jack Qiao</span>
+    <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+</main>
+<script src="/flow.js"></script>
+</body>
+</html>

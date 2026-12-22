@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Magnetic Levitation with PD Control — Jack Qiao</title>
+<meta name="description" content="A control system designed from scratch to stabilize a permanent-magnet and electromagnet maglev system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-system="duffing">
+<canvas id="phase" aria-hidden="true"></canvas>
+<div id="eqn" class="mono" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="name" href="/">Jack Qiao</a>
+  <ul>
+    <li><a href="/#experience">Experience</a></li>
+    <li><a href="/#current">Spotlight</a></li>
+    <li><a href="/#mechatronics">Robotics</a></li>
+    <li><a href="/#hardware">Hardware</a></li>
+    <li><a href="/#software">Software</a></li>
+  </ul>
+</div></nav>
+<main class="wrap">
+  <a class="back" href="/">← All projects</a>
+  <header class="proj-head">
+    <div class="mono">// mechatronics & robotics</div>
+    <h1>Custom Magnetic Levitation with PD Control</h1>
+    <p class="lede">A control system designed from scratch to stabilize a permanent-magnet and electromagnet maglev system.</p>
+    <div class="skills"><span>Control System Design</span><span>Electromagnetics</span></div>
+  </header>
+  <div class="hero-img"><img src="/img/maglev.png" alt="Custom Magnetic Levitation with PD Control"></div>
+  <div class="proj-body">
+    <article class="prose">
+<h2>Overview</h2>
+<p>In this project, I designed a control system from scratch to stabilize a permanent magnet and electromagnet based maglev system. An analog Hall effect sensor measures the position of the magnetic mass.</p>
+<h2>Why PD control</h2>
+<p>The sensor measurement was a function of both the mass position and the electromagnet's field strength. I chose a PD controller because integral control would decrease stability during tuning, and because the measured steady-state error didn't reflect the actual steady-state error of the mass.</p>
+<h2>Tuning process</h2>
+<ol>
+<li>Find the operating point.</li>
+<li>Tune the proportional gain until the system is oscillatory.</li>
+<li>Tune the derivative gain (virtual damping) until the system gains some stability.</li>
+<li>Tune the overall gain for better performance using a root-locus plot.</li>
+</ol>
+    </article>
+    <aside class="side"><div class="box"><h4>Hardware</h4><ul><li><a href="https://www.amazon.com/uxcell-Electric-Lifting-Electromagnet-Solenoid/dp/B01N4NDX1U" target="_blank" rel="noopener">Electromagnet coil ↗</a></li>
+<li><a href="https://www.amazon.com/Linear-Sensors-Element-Electric-Vehicle/dp/B08LD14S8P" target="_blank" rel="noopener">Linear Hall effect sensor ↗</a></li>
+<li><a href="https://www.amazon.com/dp/B09Y82MTRV" target="_blank" rel="noopener">Mounting magnets ↗</a></li>
+<li>3D-printed coil mounting stand</li><li>L298N motor driver</li><li>Arduino Nano</li><li>Power supply</li></ul></div></aside>
+  </div>
+  <section class="media"><h2>Demo</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/0wXdPUjNSXw" title="Project video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></section>
+  <footer>
+    <span>© 2026 Jack Qiao</span>
+    <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+</main>
+<script src="/flow.js"></script>
+</body>
+</html>
