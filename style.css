@@ -175,3 +175,18 @@ nav ul a.here { color:var(--accent); }
 .post-nav a { color:var(--accent); }
 @media (max-width:760px) { .about { grid-template-columns:1fr; gap:28px; padding-top:36px; } .about-photo { max-width:360px; } .blog-head { grid-template-columns:120px 1fr; gap:20px; } .post-item { grid-template-columns:84px 1fr; } .post-item img { width:84px; height:64px; } }
 main > footer { padding-bottom:56px; }
+/* Blog: engineering-paper grid (minor 8px, major every 5) instead of the phase portrait */
+body.paper {
+  --grid-minor: color-mix(in srgb, var(--fg) 5%, transparent);
+  --grid-major: color-mix(in srgb, var(--accent) 14%, transparent);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  background-position: -1px -1px;
+  background-attachment: fixed;
+}
+body.paper nav { background: color-mix(in srgb, var(--bg) 88%, transparent); }

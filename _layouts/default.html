@@ -8,10 +8,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=11">
+<link rel="stylesheet" href="/style.css?v=12">
 {% feed_meta %}
 </head>
-<body data-system="{{ page.system | default: 'pendulum' }}">
+<body data-system="{{ page.system | default: 'pendulum' }}"{% if page.url contains "/blog/" %} class="paper"{% endif %}>
 {% unless page.url contains "/blog/" %}<canvas id="phase" aria-hidden="true"></canvas>
 <div id="eqn" class="mono" aria-hidden="true"></div>{% endunless %}
 <nav><div class="wrap">
