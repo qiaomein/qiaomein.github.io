@@ -7,9 +7,11 @@
     pendulum: { name:'damped pendulum', eq:'ẋ = y,  ẏ = −sin x − 0.25y', f:(x,y)=>[y, -Math.sin(x) - 0.25*y] },
     vdp:      { name:'van der pol',     eq:'ẋ = y,  ẏ = (1 − x²)y − x',  f:(x,y)=>[y, (1 - x*x)*y - x] },
     duffing:  { name:'duffing (double well)', eq:'ẋ = y,  ẏ = x − x³ − 0.2y', f:(x,y)=>[y, x - x*x*x - 0.2*y] },
-    spiral:   { name:'stable spiral', eq:'ẋ = −0.2x + y,  ẏ = −x − 0.2y', f:(x,y)=>[-0.2*x + y, -x - 0.2*y] },
+    // Classic Lyapunov stability examples (V is the Lyapunov function, V̇ < 0 away from the origin)
+    lyap1:    { name:'lyapunov · V = x² + y²', eq:'ẋ = −x³ + y,  ẏ = −x − y³   V̇ = −2(x⁴ + y⁴)', f:(x,y)=>[-x*x*x + y, -x - y*y*y] },
+    lyap2:    { name:'lyapunov · V = x⁴/4 + y²/2', eq:'ẋ = y,  ẏ = −x³ − y   V̇ = −y²', f:(x,y)=>[y, -x*x*x - y] },
   };
-  const bySection = { top:'pendulum', experience:'pendulum', current:'spiral', mechatronics:'vdp', hardware:'duffing', software:'spiral', skills:'pendulum' };
+  const bySection = { top:'pendulum', experience:'pendulum', current:'lyap1', mechatronics:'vdp', hardware:'duffing', software:'lyap2', skills:'pendulum' };
   const home = systems[document.body.dataset.system] || systems.pendulum;
   let from = home, to = home, blend = 1;
   let W, H, S, dpr, parts = [], mouse = { x:-1e9, y:-1e9 }, colors;

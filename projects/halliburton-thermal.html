@@ -7,9 +7,9 @@
 <meta name="description" content="Real-time thermal models that estimate the specific heat capacity of drilling fluids using existing BaraLogix DRU Plus hardware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
-<body data-system="spiral">
+<body data-system="lyap2">
 <canvas id="phase" aria-hidden="true"></canvas>
 <div id="eqn" class="mono" aria-hidden="true"></div>
 <nav><div class="wrap">
@@ -25,7 +25,7 @@
 <main class="wrap">
   <a class="back" href="/">← All projects</a>
   <header class="proj-head">
-    <div class="mono">// experience · halliburton baroid engineering · summer 2024</div>
+    <div class="mono">// software & simulations · halliburton baroid · summer 2024</div>
     <h1>Estimating Thermal Properties with the DRU Plus</h1>
     <p class="lede">Real-time thermal models that estimate the specific heat capacity of drilling fluids using existing BaraLogix DRU Plus hardware.</p>
     <div class="skills"><span class="tag-strong">Halliburton</span><span>System Identification</span><span>State Estimation</span><span>Control System Design</span></div>
@@ -50,12 +50,12 @@
 <div class="figs"><figure class="fig"><div class="redacted" role="img" aria-label="Redacted image"><span>REDACTED · proprietary design</span></div><figcaption>Rheology cell hardware</figcaption></figure><figure class="fig"><div class="redacted" role="img" aria-label="Redacted image"><span>REDACTED · proprietary design</span></div><figcaption>Rheology cell geometry</figcaption></figure></div>
 <h2>Thermal model</h2>
 <p>The rheology cell has a fluid temperature probe, a cell temperature probe, a 250 W heater and a spinning bob. I started from a black-box view and gradually replaced each assumption with what the empirical data showed. The final model is a lumped thermal network with heater, bulk cell, and bob-plus-fluid capacitances, coupled through cell, mud and ambient resistances, written in state-space form.</p>
-<div class="figs"><figure class="fig"><img src="/img/halliburton/image111.png" alt="Lumped thermal network" loading="lazy"><figcaption>Lumped thermal network</figcaption></figure><figure class="fig"><img src="/img/halliburton/image118.png" alt="State-space form of the final model" loading="lazy"><figcaption>State-space form of the final model</figcaption></figure></div><figure class="fig"><img src="/img/halliburton/image114.png" alt="Simulated cell and mud temperature response" loading="lazy"><figcaption>Simulated cell and mud temperature response</figcaption></figure>
+<div class="figs"><figure class="fig"><a href="/img/halliburton/image111.png" target="_blank" rel="noopener"><img src="/img/halliburton/image111.png" alt="Lumped thermal network" loading="lazy"></a><figcaption>Lumped thermal network</figcaption></figure><figure class="fig"><a href="/img/halliburton/image118.png" target="_blank" rel="noopener"><img src="/img/halliburton/image118.png" alt="State-space form of the final model" loading="lazy"></a><figcaption>State-space form of the final model</figcaption></figure></div><figure class="fig"><a href="/img/halliburton/image114.png" target="_blank" rel="noopener"><img src="/img/halliburton/image114.png" alt="Simulated cell and mud temperature response" loading="lazy"></a><figcaption>Simulated cell and mud temperature response</figcaption></figure>
 <h2>Parameter estimation</h2>
 <p>I compared estimation approaches by cost, real-time capability and tuning effort: recursive least squares, batch least squares, brute-force search, simulated annealing and machine learning. Mapping the parameter search space showed it is non-convex, and that the capacitances dominate the response.</p>
-<div class="figs"><figure class="fig"><img src="/img/halliburton/image123.png" alt="Fit error across one parameter" loading="lazy"><figcaption>Fit error across one parameter</figcaption></figure><figure class="fig"><img src="/img/halliburton/image133.png" alt="Model fit to measured temperatures" loading="lazy"><figcaption>Model fit to measured temperatures</figcaption></figure></div>
+<div class="figs"><figure class="fig"><a href="/img/halliburton/image123.png" target="_blank" rel="noopener"><img src="/img/halliburton/image123.png" alt="Fit error across one parameter" loading="lazy"></a><figcaption>Fit error across one parameter</figcaption></figure><figure class="fig"><a href="/img/halliburton/image133.png" target="_blank" rel="noopener"><img src="/img/halliburton/image133.png" alt="Model fit to measured temperatures" loading="lazy"></a><figcaption>Model fit to measured temperatures</figcaption></figure></div>
 <p>With recursive least squares on a discretized model, the estimated specific heat of water improved from 904 to <strong>1833 J/kg·K</strong>, against an actual value of 1898 J/kg·K.</p>
-<div class="figs"><figure class="fig"><img src="/img/halliburton/image138.png" alt="Sensitivity: Bode magnitude" loading="lazy"><figcaption>Sensitivity: Bode magnitude</figcaption></figure><figure class="fig"><img src="/img/halliburton/image139.png" alt="Sensitivity: Bode phase" loading="lazy"><figcaption>Sensitivity: Bode phase</figcaption></figure></div>
+<div class="figs"><figure class="fig"><a href="/img/halliburton/image138.png" target="_blank" rel="noopener"><img src="/img/halliburton/image138.png" alt="Sensitivity: Bode magnitude" loading="lazy"></a><figcaption>Sensitivity: Bode magnitude</figcaption></figure><figure class="fig"><a href="/img/halliburton/image139.png" target="_blank" rel="noopener"><img src="/img/halliburton/image139.png" alt="Sensitivity: Bode phase" loading="lazy"></a><figcaption>Sensitivity: Bode phase</figcaption></figure></div>
 <h2>Challenges</h2>
 <ul>
 <li>Long time constants, on the order of hours.</li>
@@ -77,6 +77,6 @@
     <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a></span>
   </footer>
 </main>
-<script src="/flow.js"></script>
+<script src="/flow.js?v=4"></script>
 </body>
 </html>

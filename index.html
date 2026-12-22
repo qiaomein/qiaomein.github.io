@@ -7,7 +7,7 @@
 <meta name="description" content="Engineering portfolio of Jack Qiao: controls, mechatronics, maglev and software projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
 <canvas id="phase" aria-hidden="true"></canvas>
@@ -52,14 +52,13 @@
         <p>Automated and optimized the layup, lamination, and drilling processes for in-house PCB manufacturing.</p>
         <div class="skills"><span>PCB Manufacturing</span><span>Root-Cause Analysis</span><span>Pareto Analysis</span><span>Embedded Systems</span></div>
       </div>
-      <a class="role role-link" href="/projects/halliburton-thermal.html">
+      <div class="role">
         <div class="mono">Summer 2024</div>
         <h3>Engineering Intern, Baroid</h3>
         <span class="co">Halliburton</span>
         <p>Built real-time thermal models and system identification to estimate the specific heat of drilling fluids with existing DRU Plus hardware.</p>
         <div class="skills"><span>System Identification</span><span>State Estimation</span><span>Control System Design</span></div>
-        <span class="more">Read the case study →</span>
-      </a>
+      </div>
     </div>
   </section>
   <div id="sections"></div>
@@ -131,6 +130,7 @@ const sections = [
     { title:'Pneumatics Board for Air Bearing Levitation', img:'pneumatics.png', skills:['pid'] },
   ]},
   { id:'software', title:'Software & Simulations', items:[
+    { title:'Estimating Thermal Properties with the DRU Plus', desc:'Real-time thermal modeling and system identification at Halliburton.', img:'halliburton/image113.png', link:'/projects/halliburton-thermal.html', tag:'Halliburton', skills:['sysid','estimation'] },
     { title:'Boat Trajectory Classification', img:'boat.jpg', link:'/projects/boat-trajectory.html', skills:[] },
     { title:'Characterizing Polymers with Elongation Rheometry', img:'rheo.png', link:'https://github.com/qiaomein/coffee-stain-NASA', skills:['cv'] },
     { title:'Webscraping Type Racing Game', img:'typing.png', link:'https://github.com/qiaomein/typing_game', skills:[] },
@@ -159,6 +159,6 @@ document.getElementById('sections').innerHTML = sections.map(s => `
     </div>
   </section>`).join('');
 </script>
-<script src="/flow.js"></script>
+<script src="/flow.js?v=4"></script>
 </body>
 </html>
