@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.excerpt | default: page.description | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="/style.css?v=22">
 {% feed_meta %}
+<script src="/motion.js?v=2"></script>
+<link rel="expect" href="#vt-end" blocking="render"><!-- cards must exist before the page-transition snapshot -->
 </head>
-<body data-system="{{ page.system | default: 'pendulum' }}"{% if page.url contains "/blog/" %} class="paper"{% endif %}>
+<body data-system="{{ page.system | default: 'pendulum' }}"{% if page.url contains "/blog/" %} class="blog"{% endif %}>
 {% unless page.url contains "/blog/" %}<canvas id="phase" aria-hidden="true"></canvas>
 <div id="eqn" class="mono" aria-hidden="true"></div>{% endunless %}
 <nav><div class="wrap">
@@ -25,6 +27,7 @@
 <main class="wrap">
 {{ content }}
 </main>
-{% unless page.url contains "/blog/" %}<script src="/flow.js?v=12"></script>{% endunless %}
+{% unless page.url contains "/blog/" %}<script src="/flow.js?v=14"></script>{% endunless %}
+<i id="vt-end" hidden></i>
 </body>
 </html>

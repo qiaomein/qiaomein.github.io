@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#14213d"/>
-  <text x="31" y="44" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1" fill="#f6f4ef">J<tspan fill="#e85d2a">Q</tspan></text>
+  <title>乔</title>
+  <rect width="64" height="64" rx="14" fill="#c2410c"/>
+  <!-- 乔 as an outline, so it looks the same without Chinese fonts installed -->
+  <path fill="#fffaf3" transform="translate(32 32) scale(1.09) translate(-32 -32)" d="M10.4 21.6L10.4 26.7L21.0 26.7C17.8 30.1 13.9 33.2 9.1 35.9L12.5 40.0C15.9 38.1 19.1 35.8 21.8 33.2L21.8 35.9C21.6 39.7 20.9 42.8 19.5 45.2C18.2 47.4 15.5 49.2 11.6 50.7L14.3 55.0C18.6 53.4 21.7 51.2 23.7 48.4C25.6 45.2 26.7 41.1 26.9 35.9L26.9 32.2L22.9 32.2C24.6 30.5 26.2 28.7 27.7 26.7L36.3 26.7C37.5 28.6 39.1 30.4 40.9 32.2L37.1 32.2L37.1 55.0L42.2 55.0L42.2 33.5C44.7 35.6 47.8 37.8 51.4 39.8L54.9 35.5C49.0 32.9 44.7 29.9 41.9 26.7L53.2 26.7L53.2 21.6L30.9 21.6C31.9 19.9 32.8 18.1 33.6 16.1C39.7 15.5 45.0 14.6 49.7 13.4L47.1 9.0C37.8 11.2 26.5 12.3 13.1 12.3L14.7 16.9C19.3 16.9 23.7 16.8 27.8 16.6C27.0 18.3 26.1 19.9 25.0 21.6L10.4 21.6Z"/>
 </svg>

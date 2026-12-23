@@ -1,4 +1,4 @@
-  :root { --bg:#f6f4ef; --fg:#14213d; --muted:#5b6478; --line:#e2ddd2; --card:#fff; --accent:#e85d2a; --tint:#fdeee7; }
+  :root { --bg:#f6f4ef; --fg:#14213d; --muted:#5b6478; --line:#e2ddd2; --card:#fff; --accent:#c2410c; --tint:#fbeae1; }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#0d1526; --fg:#eef1f7; --muted:#97a1b6; --line:#223150; --card:#14203a; --accent:#ff7a45; --tint:#2a2030; }
   }
@@ -172,11 +172,12 @@ nav ul a.here { color:var(--accent); }
 .callout .mono { display:block; color:var(--accent); font-size:11px; text-transform:uppercase; margin-bottom:4px; }
 .callout p { color:var(--fg) !important; margin:0; }
 .post-nav { display:flex; justify-content:space-between; gap:16px; padding:28px 0 8px; font-size:14px; }
+nav.post-nav { position:static; background:none; backdrop-filter:none; border-bottom:0; }
 .post-nav a { color:var(--accent); }
 @media (max-width:760px) { .about { grid-template-columns:1fr; gap:28px; padding-top:36px; } .about-photo { max-width:360px; } .blog-head { grid-template-columns:120px 1fr; gap:20px; } .post-item { grid-template-columns:84px 1fr; } .post-item img { width:84px; height:64px; } }
 main > footer { padding-bottom:56px; }
 /* Blog: engineering-paper grid (minor 8px, major every 5) instead of the phase portrait */
-body.paper {
+body.blog {
   --grid-minor: color-mix(in srgb, var(--fg) 5%, transparent);
   --grid-major: color-mix(in srgb, var(--accent) 14%, transparent);
   background-color: var(--bg);
@@ -189,4 +190,143 @@ body.paper {
   background-position: -1px -1px;
   background-attachment: fixed;
 }
-body.paper nav { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+body.blog > nav { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+
+/* ════════════════════════════════════════════════════════════
+   Motion & drafting details (v1.1)
+   1. Scroll-driven reveals   2. Page transitions   3. Crop + registration marks
+   Everything degrades to the static design without support or with reduced motion.
+   ════════════════════════════════════════════════════════════ */
+
+/* Section rules become a drawn line with "+" registration marks at each end */
+section { border-top:0; position:relative; }
+section::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:var(--line); transform-origin:left center; pointer-events:none; }
+section::after {
+  content:''; position:absolute; top:-5px; left:-5px; right:-5px; height:11px; pointer-events:none;
+  --rg: color-mix(in srgb, var(--fg) 32%, transparent);
+  background:
+    linear-gradient(var(--rg), var(--rg)) left 5px top 0 / 1px 11px,
+    linear-gradient(var(--rg), var(--rg)) left 0 top 5px / 11px 1px,
+    linear-gradient(var(--rg), var(--rg)) right 5px top 0 / 1px 11px,
+    linear-gradient(var(--rg), var(--rg)) right 0 top 5px / 11px 1px;
+  background-repeat:no-repeat;
+}
+
+/* Crop marks: L-brackets just outside each card's corners; they tighten and turn orange on hover */
+@property --mk { syntax:'<color>'; inherits:false; initial-value:transparent; }
+.card { overflow:visible; position:relative; }
+.thumb { border-radius:11px 11px 0 0; }
+.card, .role, .skillgrid > div, .post-item { position:relative; }
+.card::after, .role::after, .skillgrid > div::after, .post-item::after, .paper::after {
+  content:''; position:absolute; inset:-6px; pointer-events:none;
+  --mk: color-mix(in srgb, var(--fg) 26%, transparent); --ml:9px;
+  background:
+    linear-gradient(var(--mk), var(--mk)) left top / var(--ml) 1px,
+    linear-gradient(var(--mk), var(--mk)) left top / 1px var(--ml),
+    linear-gradient(var(--mk), var(--mk)) right top / var(--ml) 1px,
+    linear-gradient(var(--mk), var(--mk)) right top / 1px var(--ml),
+    linear-gradient(var(--mk), var(--mk)) left bottom / var(--ml) 1px,
+    linear-gradient(var(--mk), var(--mk)) left bottom / 1px var(--ml),
+    linear-gradient(var(--mk), var(--mk)) right bottom / var(--ml) 1px,
+    linear-gradient(var(--mk), var(--mk)) right bottom / 1px var(--ml);
+  background-repeat:no-repeat;
+  transition: inset .22s cubic-bezier(.2,.8,.2,1), --mk .22s;
+}
+a.card:hover::after, .post-item:hover::after { inset:-3px; --mk: var(--accent); }
+
+/* Cursor readout in phase-plane coordinates (filled in by flow.js) */
+#xy { position:fixed; right:16px; bottom:12px; z-index:5; font-size:11px; pointer-events:none; white-space:pre; padding:4px 10px; border:1px solid var(--line); border-radius:99px; background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(6px); opacity:0; transition:opacity .25s; font-variant-numeric:tabular-nums; }
+#xy.on { opacity:1; }
+@media (max-width:640px), (hover:none) { #xy { display:none; } }
+
+/* 1 ─ Scroll-driven reveals (CSS animation-timeline; no JS) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card, .role, .skillgrid > div, .post-item, .paper, .prose .fig, .side .box, .gallery a, .embed {
+      animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    /* stagger across a row: later columns start a little later */
+    .grid > :nth-child(4n+2), .roles > :nth-child(2n), .skillgrid > :nth-child(3n+2) { animation-range: entry 8% entry 63%; }
+    .grid > :nth-child(4n+3), .skillgrid > :nth-child(3n) { animation-range: entry 16% entry 71%; }
+    .grid > :nth-child(4n+4) { animation-range: entry 24% entry 79%; }
+    section::before { animation: draw linear both; animation-timeline: view(); animation-range: cover 0% cover 14%; }
+    section::after  { animation: fadein linear both; animation-timeline: view(); animation-range: cover 4% cover 12%; }
+    h2::before      { animation: snap linear both; animation-timeline: view(); animation-range: cover 0% cover 5%; }
+  }
+}
+@keyframes reveal { from { opacity:0; translate:0 28px; } }
+@keyframes draw   { from { scale:0 1; } }
+@keyframes fadein { from { opacity:0; } }
+@keyframes snap   { from { opacity:0; scale:.3; } }
+
+/* 2 ─ Cross-page transitions: the clicked thumbnail morphs into the next page's hero (motion.js names it) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration:.45s; animation-timing-function:cubic-bezier(.2,.8,.2,1); }
+  ::view-transition-old(hero), ::view-transition-new(hero) { width:100%; height:100%; object-fit:cover; }
+}
+.hero-img img, .hero-sim { view-transition-name: hero; }
+body.blog .hero-img img { view-transition-name: none; }
+body > nav { view-transition-name: site-nav; }
+#eqn { view-transition-name: eqn; }
+
+/* Blog pages are sheets of paper: a new one slides up on top, going back slides it off again */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sheet-up    { from { transform:translateY(100vh) rotate(1.2deg); } }
+  @keyframes sheet-down  { to   { transform:translateY(100vh) rotate(1.2deg); } }
+  @keyframes desk-recede { to   { transform:scale(.965); filter:brightness(.82); } }
+  @keyframes desk-return { from { transform:scale(.965); filter:brightness(.82); } }
+  html:active-view-transition-type(sheet-on, sheet-off) {
+    &::view-transition { background:var(--line); }
+    &::view-transition-image-pair(root) { isolation:auto; }
+    &::view-transition-old(root), &::view-transition-new(root) { mix-blend-mode:normal; animation-duration:.55s; animation-timing-function:cubic-bezier(.22,.8,.24,1); animation-fill-mode:both; transform-origin:50% 0; }
+  }
+  html:active-view-transition-type(sheet-on) {
+    &::view-transition-old(root) { animation-name:desk-recede; }
+    &::view-transition-new(root) { animation-name:sheet-up; box-shadow:0 -10px 44px #0004; }
+  }
+  html:active-view-transition-type(sheet-off) {
+    &::view-transition-old(root) { animation-name:sheet-down; z-index:1; box-shadow:0 -10px 44px #0004; animation-timing-function:cubic-bezier(.5,0,.75,.3); animation-duration:.42s; }
+    &::view-transition-new(root) { animation-name:desk-return; }
+  }
+}
+
+/* Papers: a citation list on the portfolio page */
+.papers { display:grid; gap:14px; }
+.paper { position:relative; display:grid; grid-template-columns:64px 1fr; gap:8px 16px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 24px; }
+.paper .mono { color:var(--accent); padding-top:3px; }
+.paper h3 { font-size:16px; font-weight:600; letter-spacing:-.01em; line-height:1.4; }
+.paper p { font-size:14px; color:var(--muted); margin-top:6px; }
+.paper p b { color:var(--fg); font-weight:600; }
+.paper .venue { font-size:13px; }
+.paper-links { display:flex; flex-wrap:wrap; gap:18px; margin-top:12px; font-size:13px; color:var(--accent); }
+.paper-links a:hover { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:640px) { .paper { grid-template-columns:1fr; padding:18px 20px; } }
+
+/* Foldable section: the header row is the toggle */
+.fold > summary { list-style:none; cursor:pointer; margin-bottom:0; }
+.fold > summary::-webkit-details-marker { display:none; }
+.fold[open] > summary { margin-bottom:28px; }
+.fold > summary:focus-visible { outline:2px solid var(--accent); outline-offset:6px; border-radius:4px; }
+.fold-cue { color:var(--muted); margin-left:6px; transition:color .2s; }
+.fold-cue::after { content:'show ↓'; } .fold[open] .fold-cue::after { content:'hide ↑'; }
+.fold > summary:hover .fold-cue { color:var(--accent); }
+.fold:not([open]) .wip-count { display:none; }
+section:has(> .fold:not([open])) { padding:22px 0; }
+
+/* Patent status tag: outlined = pending, solid = granted */
+.status { display:inline-block; margin-bottom:8px; font:10px 'JetBrains Mono', monospace; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:2px 9px; }
+.status.granted { background:var(--accent); color:var(--card); }
+/* Outlined chip on a project card (e.g. Patent pending) */
+.skills span.tag-line { background:none; box-shadow:inset 0 0 0 1px var(--accent); }
+/* Fold rows on phones: arrow only, never wrapped; long titles wrap under themselves */
+.sec-head .mono { white-space:nowrap; margin-left:14px; }
+@media (max-width:640px) { .fold-cue::after { content:'↓'; } .fold[open] .fold-cue::after { content:'↑'; } .fold > summary h2 { padding-left:18px; text-indent:-18px; } }
+/* Tables and video figures in project write-ups */
+.prose:not(.post-body) table { border-collapse:collapse; width:100%; margin:14px 0 4px; font-size:14px; }
+.prose:not(.post-body) :is(th, td) { border-bottom:1px solid var(--line); padding:8px 10px 8px 0; text-align:left; color:var(--muted); vertical-align:top; }
+.prose:not(.post-body) :is(th, td:first-child) { color:var(--fg); font-weight:500; }
+.fig video { display:inline-block; max-width:100%; max-height:260px; border-radius:10px; border:1px solid var(--line); background:#000; }
+.figs .fig video { max-height:200px; }
+.prose :is(ul, ol, table, .figs, .fig) + p { margin-top:16px; }
+.prose p + :is(ul, ol) { margin-top:10px; }

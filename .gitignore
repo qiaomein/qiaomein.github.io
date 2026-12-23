@@ -7,3 +7,6 @@ vendor/
 .bundle/
 Gemfile.lock
 .DS_Store
+# Source decks stay local; published files live in docs/ and img/
+/*.pdf
+*.pptx

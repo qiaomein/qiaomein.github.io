@@ -21,12 +21,13 @@
     subhopf:  { name:'subcritical hopf · fold of cycles', eq:'ṙ = −0.2r + r³ − r⁵,  θ̇ = 1',
                 f:sc(2.4, 2.4, 1.5, (x,y)=>{ const r2 = x*x + y*y, g = -0.2 + r2 - r2*r2; return [x*g - y, y*g + x]; }) },
   };
-  function sc(kx, ky, speed, g) { return (x, y) => { const [a, b] = g(x/kx, y/ky); let u = a*kx*speed, v = b*ky*speed; const m = Math.hypot(u, v), cap = 2.6; if (m > cap) { u *= cap/m; v *= cap/m; } return [u, v]; }; }
+  function sc(kx, ky, speed, g) { const fn = (x, y) => { const [a, b] = g(x/kx, y/ky); let u = a*kx*speed, v = b*ky*speed; const m = Math.hypot(u, v), cap = 2.6; if (m > cap) { u *= cap/m; v *= cap/m; } return [u, v]; }; fn.k = [kx, ky]; return fn; }
+  systems.homoclinic.off = [1.1, 0];   // field is drawn shifted so the loop is centered
   const exotic = ['canard', 'homoclinic', 'tb', 'subhopf'];
   const forced = new URLSearchParams(location.search).get('sys');   // e.g. /?sys=canard to preview one
   if (forced in systems) document.body.dataset.system = forced;
   else if (document.body.dataset.system === 'random') document.body.dataset.system = exotic[Math.floor(Math.random()*exotic.length)];
-  const bySection = { top:'pendulum', experience:'pendulum', current:'lyap1', mechatronics:'vdp', hardware:'duffing', software:'lyap2', skills:'pendulum' };
+  const bySection = { top:'pendulum', experience:'pendulum', current:'lyap1', mechatronics:'vdp', hardware:'duffing', software:'lyap2', papers:'lyap1', skills:'pendulum' };
   const home = systems[document.body.dataset.system] || systems.pendulum;
   let from = home, to = home, blend = 1;
   let W, H, S, dpr, parts = [], mouse = { x:-1e9, y:-1e9 }, colors;
@@ -88,7 +89,18 @@
   readColors(); resize();
   label.innerHTML = `<b>${to.name}</b>  ${to.eq}`;
   addEventListener('resize', () => { resize(); if (reduce) drawStatic(); });
-  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  // Readout: cursor position in the phase plane of the system on screen.
+  const xy = document.createElement('div'); xy.id = 'xy'; xy.className = 'mono'; xy.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(xy);
+  const fmt = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
+  addEventListener('pointermove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    if (e.pointerType === 'touch') return;
+    const [kx, ky] = to.f.k || [1, 1], off = to.off || [0, 0];
+    xy.textContent = `x ${fmt((mouse.x - W/2)/S/kx + off[0])}  y ${fmt(-(mouse.y - H/2)/S/ky + off[1])}`;
+    xy.classList.add('on');
+  });
+  document.documentElement.addEventListener('mouseleave', () => xy.classList.remove('on'));
   addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e9; });
   document.addEventListener('visibilitychange', () => { running = !document.hidden; });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); resize(); });

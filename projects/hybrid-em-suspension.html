@@ -7,8 +7,9 @@
 <meta name="description" content="Novel magnetic levitation design for hyperloop technology with Texas Guadaloop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=11">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=22">
+<script src="/motion.js?v=2"></script>
 </head>
 <body data-system="lyap1">
 <canvas id="phase" aria-hidden="true"></canvas>
@@ -36,18 +37,59 @@
   <div class="proj-body">
     <article class="prose">
 <h2>Overview</h2>
-<p>A hybrid electromagnetic suspension (HEMS) for hyperloop pods, developed with <a href="https://www.guadaloop.com/" target="_blank" rel="noopener">Texas Guadaloop</a>. Each yoke combines a permanent magnet with an electromagnet coil: the magnet carries the pod's weight, and the coil only has to stabilize it. That keeps the steady-state power draw close to zero.</p>
-<h2>Digital twin</h2>
-<p>I built a MATLAB digital twin of the pod to design and test the levitation controller before running it on hardware. It models full six-degree-of-freedom rigid-body dynamics for a 43 kg pod hanging from four HEMS yokes under a steel track, with:</p>
+<p>A hybrid electromagnetic suspension (HEMS) for hyperloop pods, developed with <a href="https://www.guadaloop.com/" target="_blank" rel="noopener">Texas Guadaloop</a>. Each yoke combines permanent magnets with electromagnet coils: the magnets carry the pod's weight, and the coils only have to stabilize it. That keeps the steady-state power draw close to zero.</p>
+<p>I was one of the early members, back when seven of us were working on pneumatic levitation. I pushed for the move to maglev and went on to lead levitation as chief engineer. The work ran from passive magnet arrays to a full-scale pod that we took to European Hyperloop Week 2024 in Zurich.</p>
+<h2>Starting point: passive levitation</h2>
+<p>Our first design was electrodynamic suspension (EDS): a Halbach array of permanent magnets that generates lift as it moves over a conductive track. It was passive, the cheapest option to build, and didn't require shipping a track. I led the research among six members, modeled lift and drag against speed and gap, and helped build the arrays.</p>
+<div class="figs"><figure class="fig"><a href="/img/hems/halbach.jpg" target="_blank" rel="noopener"><img src="/img/hems/halbach.jpg" alt="Halbach array in its aluminum guide" decoding="async"></a><figcaption>Halbach array in its aluminum guide</figcaption></figure><figure class="fig"><a href="/img/hems/eds-forces.png" target="_blank" rel="noopener"><img src="/img/hems/eds-forces.png" alt="Modeled lift and drag at 2 mm and 12 mm gaps" decoding="async"></a><figcaption>Modeled lift and drag at 2 mm and 12 mm gaps</figcaption></figure></div>
+<p>The model also showed the catch. EDS makes no lift at rest, and at a 2 mm gap its peak drag was about 1.9 kN, more than the pod's own weight. Overcoming that takes a lot of propulsion power, so after European Hyperloop Week 2022 we moved to HEMS: less drag and better efficiency, in exchange for harder control and power electronics.</p>
+<h2>How a HEMS yoke works</h2>
+<p>The yoke hangs below a steel track. Flux from the magnets crosses the air gap, runs through the track and returns through the steel. The attraction grows as the gap closes, so the system is unstable on its own. Current in the coils strengthens or weakens the field to hold the gap.</p>
+<div class="figs"><figure class="fig"><a href="/img/hems/yoke-diagram.png" target="_blank" rel="noopener"><img src="/img/hems/yoke-diagram.png" alt="Flux path through yoke, magnets and track" decoding="async"></a><figcaption>Flux path through yoke, magnets and track</figcaption></figure><figure class="fig"><a href="/img/hems/yoke-lift.png" target="_blank" rel="noopener"><img src="/img/hems/yoke-lift.png" alt="Lift yoke: magnets on a steel U with two coils" decoding="async"></a><figcaption>Lift yoke: magnets on a steel U with two coils</figcaption></figure></div>
+<h2>Designing the yoke</h2>
+<p>Three methods checked each other:</p>
+<ul>
+<li><strong>First-principles model:</strong> a magnetic circuit, with reluctance as resistance and magnetomotive force as voltage. This was the fastest way to tune parameters, especially the winding.</li>
+<li><strong>ANSYS Maxwell:</strong> field simulations to compare geometries. An E-shaped yoke came out better for lateral guidance.</li>
+<li><strong>Force profiling:</strong> a test rig that measured load against gap and coil current. ANSYS predicted unrealistically high forces at small gaps, so the measured data set the final yoke dimensions.</li>
+</ul>
+<div class="figs"><figure class="fig"><a href="/img/hems/circuit.png" target="_blank" rel="noopener"><img src="/img/hems/circuit.png" alt="Magnetic circuit model" decoding="async"></a><figcaption>Magnetic circuit model</figcaption></figure><figure class="fig"><a href="/img/hems/ansys-u.png" target="_blank" rel="noopener"><img src="/img/hems/ansys-u.png" alt="ANSYS: flux in a U yoke" decoding="async"></a><figcaption>ANSYS: flux in a U yoke</figcaption></figure><figure class="fig"><a href="/img/hems/ansys-e.png" target="_blank" rel="noopener"><img src="/img/hems/ansys-e.png" alt="ANSYS: flux in an E yoke" decoding="async"></a><figcaption>ANSYS: flux in an E yoke</figcaption></figure></div><div class="figs"><figure class="fig"><a href="/img/hems/rig.jpg" target="_blank" rel="noopener"><img src="/img/hems/rig.jpg" alt="Test rig" decoding="async"></a><figcaption>Test rig</figcaption></figure><figure class="fig"><a href="/img/hems/force-map.png" target="_blank" rel="noopener"><img src="/img/hems/force-map.png" alt="Force profile: load vs. gap and current" decoding="async"></a><figcaption>Force profile: load vs. gap and current</figcaption></figure></div>
+<p>The main trade-offs:</p>
+<table><thead><tr><th>Parameter</th><th>What it affects</th></tr></thead><tbody>
+<tr><td>Operating gap</td><td>Suspension stiffness and stability</td></tr>
+<tr><td>Coil turns</td><td>Current needed, electrical time constant</td></tr>
+<tr><td>Yoke material</td><td>Permeability and saturation</td></tr>
+<tr><td>Lamination</td><td>Eddy currents, manufacturing effort</td></tr>
+<tr><td>Wire gauge</td><td>Packing factor, resistance, number of turns</td></tr>
+</tbody></table>
+<h2>Sensing and power</h2>
+<p>The controller needs the gap to sub-millimeter resolution, at more than 100 Hz, over a range of at least 15 mm. We compared laser, inductive, time-of-flight and ultrasonic sensors, and favored laser and inductive. Hall effect sensors, an IMU and coil temperature sensors (as a fail-safe) cover the rest.</p>
+<p>Power had to come from the pod's existing 590 V battery, shared with propulsion, with at most 1.3 kW for levitation. A peak of about 10 A per coil set a 60 V requirement for each yoke. A buck converter followed by boost converters met that mostly with off-the-shelf parts.</p>
+<figure class="fig wide"><a href="/img/hems/power.png" target="_blank" rel="noopener"><img src="/img/hems/power.png" alt="Power path from the high-voltage battery to the coils" decoding="async"></a><figcaption>Power path from the high-voltage battery to the coils</figcaption></figure>
+<h2>Control and digital twin</h2>
+<p>For a single yoke, I linearized the dynamics about the equilibrium gap and designed full-state feedback with an observer. In simulation it recovers from a 10 mm gap error in about half a second.</p>
+<figure class="fig"><a href="/img/hems/response.png" target="_blank" rel="noopener"><img src="/img/hems/response.png" alt="Single-yoke response: gap, current and voltage" decoding="async"></a><figcaption>Single-yoke response: gap, current and voltage</figcaption></figure>
+<p>For the whole pod, I built a MATLAB digital twin to design and test the levitation controller before running it on hardware. It models full six-degree-of-freedom rigid-body dynamics for a 43 kg pod hanging from four HEMS yokes under a steel track, with:</p>
 <ul>
 <li>a magnetic-circuit force model F(i, z) for each yoke, including the permanent magnet's coercivity and a 500-turn coil;</li>
 <li>coil electrical dynamics (resistance and inductance) with voltage limits;</li>
 <li>an attitude and gap controller, plus random vertical disturbance forces.</li>
 </ul>
 <p>The animation above replays the simulation output. The pod starts 30% below its reference gap with an initial tilt and spin. The controller pulls all four gaps to the 11.85 mm equilibrium, where the permanent magnets alone hold the pod, within two seconds. The coil currents then settle near zero.</p>
+<div class="figs"><figure class="fig"><a href="/img/hems/twin.png" target="_blank" rel="noopener"><img src="/img/hems/twin.png" alt="Digital twin: gaps, coil currents and forces for all four yokes" decoding="async"></a><figcaption>Digital twin: gaps, coil currents and forces for all four yokes</figcaption></figure><figure class="fig"><a href="/img/hems/fft.png" target="_blank" rel="noopener"><img src="/img/hems/fft.png" alt="Simulation spectrum: most content is near 2–3 Hz" decoding="async"></a><figcaption>Simulation spectrum: most content is near 2–3 Hz</figcaption></figure></div>
 <p class="note">The 3D replay exaggerates the air gaps 8× so millimeter-scale motion is visible.</p>
+<h2>Building it</h2>
+<p>We proved the idea at bench scale, then scaled up to the full-size yokes and electronics.</p>
+<div class="figs"><figure class="fig"><video src="/img/hems/bench.mp4" autoplay muted loop playsinline controls aria-label="A small magnet stack levitating on the bench"></video><figcaption>Bench test: passing a thin sheet through the gap</figcaption></figure><figure class="fig"><a href="/img/hems/small-scale.jpg" target="_blank" rel="noopener"><img src="/img/hems/small-scale.jpg" alt="Small-scale HEMS electronics" decoding="async"></a><figcaption>Small-scale HEMS electronics</figcaption></figure></div>
+<div class="figs"><figure class="fig"><a href="/img/hems/coils.jpg" target="_blank" rel="noopener"><img src="/img/hems/coils.jpg" alt="Full-scale yoke with its coils wound" decoding="async"></a><figcaption>Full-scale yoke with its coils wound</figcaption></figure><figure class="fig"><a href="/img/hems/electronics.jpg" target="_blank" rel="noopener"><img src="/img/hems/electronics.jpg" alt="Pod electronics on the bench" decoding="async"></a><figcaption>Pod electronics on the bench</figcaption></figure></div>
+<h2>What I learned</h2>
+<ul>
+<li><strong>Don't wind coils directly on the steel.</strong> Ours shorted, so we moved to bobbins.</li>
+<li><strong>Separate from the track mechanically.</strong> Pulling a yoke off the track with coil current alone sets the peak current for the whole power system. Next time I'd use a linear actuator for that first separation.</li>
+<li><strong>Measure early.</strong> The force data corrected the simulation exactly where it mattered most, at small gaps.</li>
+</ul>
     </article>
-    <aside class="side"><div class="box"><h4>Team</h4><p><a href="https://www.guadaloop.com/" target="_blank" rel="noopener">Texas Guadaloop ↗</a></p></div><div class="box"><h4>Simulation</h4><ul><li>Pod mass: 43 kg</li><li>Reference gap: 11.85 mm</li><li>Settling: under 2 s</li><li>Steady-state current: ~0 A</li></ul></div><div class="box"><h4>Status</h4><p>In progress</p></div></aside>
+    <aside class="side"><div class="box"><h4>Team</h4><p><a href="https://www.guadaloop.com/" target="_blank" rel="noopener">Texas Guadaloop ↗</a></p></div><div class="box"><h4>Role</h4><p>Chief engineer, levitation</p></div><div class="box"><h4>Timeline</h4><ul><li>2021–22: EDS research</li><li>2022–23: electromagnetics R&amp;D</li><li>2024: full-scale pod, EHW Zurich</li></ul></div><div class="box"><h4>Simulation</h4><ul><li>Pod mass: 43 kg</li><li>Reference gap: 11.85 mm</li><li>Settling: under 2 s</li><li>Steady-state current: ~0 A</li></ul></div><div class="box"><h4>Power</h4><ul><li>Source: 590 V battery</li><li>Budget: 1.3 kW</li><li>Per yoke: 60 V, ~10 A peak</li></ul></div><div class="box"><h4>Status</h4><p>In progress</p></div></aside>
   </div>
   <section class="media"><h2>Demo</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/guSZPlWsTD4" title="Project video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></section>
   <footer>
@@ -55,7 +97,7 @@
     <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a></span>
   </footer>
 </main>
-<script src="/flow.js?v=12"></script>
+<script src="/flow.js?v=14"></script>
 <script src="/hems3d.js?v=3"></script>
 </body>
 </html>

@@ -7,8 +7,9 @@
 <meta name="description" content="Characterizing colloidal suspensions with differential dynamic microscopy (DDM) and machine learning, toward a compact microscopy platform for the ISS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=11">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=22">
+<script src="/motion.js?v=2"></script>
 </head>
 <body data-system="lyap1">
 <canvas id="phase" aria-hidden="true"></canvas>
@@ -77,6 +78,12 @@
 <li><strong>Organization:</strong> each experiment stores its parameters (frame rate, pixel size), raw data, and its DICF as a <em>q</em> × Δt array, plus all augmented copies, feeding an RNN with an 80/20 train/validation split.</li>
 </ul>
 <div class="figs"><figure class="fig"><a href="/img/ddm/g10.png" target="_blank" rel="noopener"><img src="/img/ddm/g10.png" alt="Normalized log(DICF), single experiment" decoding="async"></a><figcaption>Normalized log(DICF), single experiment</figcaption></figure><figure class="fig"><a href="/img/ddm/g11.png" target="_blank" rel="noopener"><img src="/img/ddm/g11.png" alt="Normalized log(DICF), ensemble" decoding="async"></a><figcaption>Normalized log(DICF), ensemble</figcaption></figure></div><figure class="fig"><a href="/img/ddm/g12.png" target="_blank" rel="noopener"><img src="/img/ddm/g12.png" alt="Machine learning workflow" decoding="async"></a><figcaption>Machine learning workflow</figcaption></figure>
+<h2>Shrinking the microscope</h2>
+<p>This work was presented at the American Chemical Society's Spring 2024 meeting. We compared a standard Leica brightfield microscope against two much smaller setups: a compact bench microscope and an attachment for a camera phone. Both small setups can fit in a 3U CubeSat.</p>
+<figure class="fig wide"><a href="/img/ddm/poster-microscopes.jpg" target="_blank" rel="noopener"><img src="/img/ddm/poster-microscopes.jpg" alt="Left to right: standard Leica, compact setup, phone setup" decoding="async"></a><figcaption>Left to right: standard Leica, compact setup, phone setup</figcaption></figure>
+<p>Running the same Python DDM algorithm on video from each one gave comparable particle sizes, and the measured diffusion coefficients agree well with theory. That makes DDM a good fit for soft-matter research in space, where size and equipment are tightly limited.</p>
+<figure class="fig"><a href="/img/ddm/poster-diffusion.png" target="_blank" rel="noopener"><img src="/img/ddm/poster-diffusion.png" alt="Diffusion coefficient vs. particle diameter, by microscope" decoding="async"></a><figcaption>Diffusion coefficient vs. particle diameter, by microscope</figcaption></figure>
+<p><a href="https://ntrs.nasa.gov/citations/20240003003" target="_blank" rel="noopener">Read the full poster on NASA's Technical Reports Server ↗</a></p>
 <h2>Next steps</h2>
 <ul>
 <li>Finish data augmentation and large-scale data management.</li>
@@ -84,7 +91,7 @@
 <li>Characterize particle size distributions and the intermediate scattering function on sample data, with greatly reduced computation time.</li>
 </ul>
     </article>
-    <aside class="side"><div class="box"><h4>Where</h4><p>NASA Glenn Research Center, Soft Matter Group</p></div><div class="box"><h4>When</h4><p>2022 – 2023</p></div><div class="box"><h4>Methods</h4><ul><li>Differential dynamic microscopy</li><li>Fourier image analysis</li><li>Curve fitting (single and double exponential)</li><li>Data augmentation</li><li>Recurrent neural networks</li></ul></div></aside>
+    <aside class="side"><div class="box"><h4>Where</h4><p>NASA Glenn Research Center, Soft Matter Group</p></div><div class="box"><h4>When</h4><p>2022 – 2023</p></div><div class="box"><h4>Published</h4><p><a href="https://ntrs.nasa.gov/citations/20240003003" target="_blank" rel="noopener">NASA poster, ACS Spring 2024 ↗</a></p></div><div class="box"><h4>Patent pending</h4><p><a href="https://patents.google.com/patent/WO2026050645A9/en" target="_blank" rel="noopener">WO 2026/050645 ↗</a></p></div><div class="box"><h4>Methods</h4><ul><li>Differential dynamic microscopy</li><li>Fourier image analysis</li><li>Curve fitting (single and double exponential)</li><li>Data augmentation</li><li>Recurrent neural networks</li></ul></div></aside>
   </div>
   
   <footer>
@@ -92,7 +99,7 @@
     <span style="display:flex;gap:20px"><a href="https://github.com/qiaomein">GitHub</a><a href="https://www.linkedin.com/in/jackqiao/" target="_blank" rel="noopener">LinkedIn</a></span>
   </footer>
 </main>
-<script src="/flow.js?v=12"></script>
+<script src="/flow.js?v=14"></script>
 <script src="/hems3d.js?v=3"></script>
 </body>
 </html>

@@ -17,3 +17,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - serve.sh
+  - HSMC_Beamer.pdf
+  - "*.pptx"
